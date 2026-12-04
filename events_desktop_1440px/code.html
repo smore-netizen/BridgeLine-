@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — Bridgeline</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/bridgeline-icon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'navy-deep': '#061121',
+        'gold': '#C59B27',
+        'gold-hover': '#D4AC38',
+        'gold-text': '#775A00',
+        'gold-tint': '#FFEFD2',
+        'ink-black': '#111317',
+        'success': '#1B6B46',
+        'error': '#BA1A1A',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#775A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD2',
+        'light-on-secondary-container': '#3E2E00',
+        'light-surface': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-on-surface': '#111317',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#D5D4CE',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#0B1F3A',
+        'dark-primary-container': '#1F314D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#EEC14B',
+        'dark-on-secondary': '#251A00',
+        'dark-secondary-container': '#5A4300',
+        'dark-on-secondary-container': '#FFEFD2',
+        'dark-surface': '#111317',
+        'dark-surface-container-lowest': '#0A0C0F',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#21252C',
+        'dark-surface-container-high': '#2C313A',
+        'dark-on-surface': '#F2F1ED',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#363A42',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-hover': '200ms',
+        'filter-update': '150ms',
+        'accordion-toggle': '220ms',
+      },
+      transitionDelay: {
+        'button-hover': '0ms',
+        'filter-update': '0ms',
+        'accordion-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-hover': 'ease-out',
+        'filter-update': 'ease-out',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .btn-gold { transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
+    .btn-gold:hover:not(:disabled) { transform: scale(1.05) translateY(-2px); background-color: #D4AC38; box-shadow: 0 10px 24px -4px rgba(197, 155, 39, 0.42); }
+    .glass-stage { position: relative; overflow: hidden; background: #061121; }
+    .glass-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.45; pointer-events: none; }
+    .glass-blob-1 { width: 560px; height: 560px; background: radial-gradient(circle, #1F314D 0%, transparent 70%); top: 4%; left: -8%; animation: driftE 26s ease-in-out infinite alternate; }
+    .glass-blob-2 { width: 560px; height: 560px; background: radial-gradient(circle, rgba(197, 155, 39, 0.16) 0%, transparent 70%); bottom: 4%; right: -8%; animation: driftE 30s ease-in-out infinite alternate-reverse; }
+    @keyframes driftE { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(50px, 30px, 0); } }
+    .glass-panel { background: rgba(11, 31, 58, 0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); transition: transform 200ms ease-out, border-color 200ms ease-out; }
+    .glass-panel:hover { transform: translateY(-2px); border-color: rgba(197, 155, 39, 0.55); }
+    @media (prefers-reduced-motion: reduce) { .glass-blob { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-navy-deep text-light-on-primary font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-navy border-b border-light-primary-container">
+    <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6">
+      <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-3 text-light-on-primary">
+        <svg width="40" height="28" viewBox="0 0 40 28" fill="none" aria-hidden="true">
+          <line x1="6" y1="22" x2="34" y2="22" stroke="#C59B27" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round"></line>
+          <path d="M6 22 C 13 5, 27 5, 34 22" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="6" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
+          <circle cx="34" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
+        </svg>
+        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Bridgeline</span>
+      </a>
+      <nav aria-label="Primary navigation" class="flex items-center gap-8">
+        <a href="../trips-desktop/TripsDesktop.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Trips</a>
+        <a href="EventsDesktop.html" class="font-body text-body-sm text-gold border-b border-gold pb-0.5" data-design-text-token="body-sm">Events</a>
+        <a href="../home-desktop/HomeDesktop.html#tracks" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Industry Tracks</a>
+        <a href="../home-desktop/HomeDesktop.html#about" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">About</a>
+        <a href="../home-desktop/HomeDesktop.html#alumni" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">For Alumni</a>
+      </nav>
+      <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
+        <span data-design-text-token="label-lg">Pre-Order</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 glass-stage">
+    <div class="glass-blob glass-blob-1" aria-hidden="true"></div>
+    <div class="glass-blob glass-blob-2" aria-hidden="true"></div>
+
+    <section class="relative z-10 max-w-5xl mx-auto px-8 py-14 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Year-Round Programming</span>
+        <h1 class="font-headline text-display-lg text-light-on-primary" data-design-text-token="display-lg">Events Calendar</h1>
+        <p class="font-body text-body-lg text-light-on-primary-container max-w-prose" data-design-text-token="body-lg">
+          Virtual and in-person mixers, workshops, alumni panels, and weekly office hours included with membership.
+        </p>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" data-ev-filter="All" class="ev-chip px-4 py-2 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer">All Events</button>
+        <button type="button" data-ev-filter="Mixer" class="ev-chip px-4 py-2 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Mixers</button>
+        <button type="button" data-ev-filter="Workshop" class="ev-chip px-4 py-2 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Workshops</button>
+        <button type="button" data-ev-filter="Panel" class="ev-chip px-4 py-2 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Panels</button>
+        <button type="button" data-ev-filter="Office Hours" class="ev-chip px-4 py-2 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Office Hours</button>
+      </div>
+
+      <!-- Calendar-Style Event Rows -->
+      <div class="flex flex-col gap-4">
+        <article class="ev-row glass-panel rounded p-6 flex items-center justify-between gap-6" data-ev-type="Mixer">
+          <div class="flex items-center gap-6">
+            <div class="w-20 h-20 rounded bg-navy-deep border border-gold flex flex-col items-center justify-center shrink-0">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">OCT</span>
+              <span class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">12</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">In Person · NYC</span>
+                <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">6:30 PM EST · Mixer (Placeholder)</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Fall Alumni &amp; Student Welcome Mixer</h2>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Midtown Manhattan · Hosted with Columbia &amp; NYU alumni chapters</p>
+            </div>
+          </div>
+          <button type="button" class="rsvp-btn btn-gold px-6 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">RSVP</span>
+          </button>
+        </article>
+
+        <article class="ev-row glass-panel rounded p-6 flex items-center justify-between gap-6" data-ev-type="Workshop">
+          <div class="flex items-center gap-6">
+            <div class="w-20 h-20 rounded bg-navy-deep border border-light-primary-container flex flex-col items-center justify-center shrink-0">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">OCT</span>
+              <span class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">22</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy border border-gold text-gold font-label text-label-sm" data-design-text-token="label-sm">Virtual · Zoom</span>
+                <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">7:00 PM EST · Workshop (Placeholder)</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Cold Outreach &amp; Coffee Chat Lab</h2>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Live teardown of student emails with 3 hiring managers</p>
+            </div>
+          </div>
+          <button type="button" class="rsvp-btn btn-gold px-6 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">RSVP</span>
+          </button>
+        </article>
+
+        <article class="ev-row glass-panel rounded p-6 flex items-center justify-between gap-6" data-ev-type="Panel">
+          <div class="flex items-center gap-6">
+            <div class="w-20 h-20 rounded bg-navy-deep border border-light-primary-container flex flex-col items-center justify-center shrink-0">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NOV</span>
+              <span class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">04</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-navy border border-gold text-gold font-label text-label-sm" data-design-text-token="label-sm">Virtual · Live</span>
+                <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">8:00 PM EST · Panel (Placeholder)</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Breaking Into Product &amp; AI</h2>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Alumni PMs from San Francisco &amp; Seattle share internship paths</p>
+            </div>
+          </div>
+          <button type="button" class="rsvp-btn btn-gold px-6 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">RSVP</span>
+          </button>
+        </article>
+
+        <article class="ev-row glass-panel rounded p-6 flex items-center justify-between gap-6" data-ev-type="Office Hours">
+          <div class="flex items-center gap-6">
+            <div class="w-20 h-20 rounded bg-navy-deep border border-light-primary-container flex flex-col items-center justify-center shrink-0">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NOV</span>
+              <span class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">14</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">In Person · Chicago</span>
+                <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">4:00 PM CST · Office Hours (Placeholder)</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Finance &amp; Consulting Resume Clinic</h2>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Small-group 15-minute reviews with Chicago alumni mentors</p>
+            </div>
+          </div>
+          <button type="button" class="rsvp-btn btn-gold px-6 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">RSVP</span>
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink-black text-light-on-primary border-t border-gold">
+    <div class="max-w-7xl mx-auto px-8 py-12 flex items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <svg width="36" height="24" viewBox="0 0 40 28" fill="none" aria-hidden="true">
+          <line x1="6" y1="22" x2="34" y2="22" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.75"></line>
+          <path d="M6 22 C 13 5, 27 5, 34 22" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="6" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="34" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md">Bridgeline</span>
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-widest" data-design-text-token="label-sm">Build Your Network Now</span>
+        </div>
+      </div>
+      <a href="mailto:hello@bridgeline.org" class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">hello@bridgeline.org (Placeholder)</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.ev-chip');
+      var rows = document.querySelectorAll('.ev-row');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var t = chip.dataset.evFilter;
+          chips.forEach(function (c) {
+            c.className = c === chip
+              ? 'ev-chip px-4 py-2 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer'
+              : 'ev-chip px-4 py-2 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer';
+          });
+          rows.forEach(function (r) {
+            r.classList.toggle('hidden', t !== 'All' && r.dataset.evType !== t);
+          });
+        });
+      });
+
+      document.querySelectorAll('.rsvp-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.querySelector('span').textContent = 'RSVP Confirmed';
+          btn.classList.remove('bg-gold', 'text-ink-black');
+          btn.classList.add('bg-navy', 'text-gold', 'border', 'border-gold');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trips — Bridgeline</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/bridgeline-icon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'navy-deep': '#061121',
+        'gold': '#C59B27',
+        'gold-hover': '#D4AC38',
+        'gold-text': '#775A00',
+        'gold-tint': '#FFEFD2',
+        'ink-black': '#111317',
+        'success': '#1B6B46',
+        'error': '#BA1A1A',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#775A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD2',
+        'light-on-secondary-container': '#3E2E00',
+        'light-surface': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-on-surface': '#111317',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#D5D4CE',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#0B1F3A',
+        'dark-primary-container': '#1F314D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#EEC14B',
+        'dark-on-secondary': '#251A00',
+        'dark-secondary-container': '#5A4300',
+        'dark-on-secondary-container': '#FFEFD2',
+        'dark-surface': '#111317',
+        'dark-surface-container-lowest': '#0A0C0F',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#21252C',
+        'dark-surface-container-high': '#2C313A',
+        'dark-on-surface': '#F2F1ED',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#363A42',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-hover': '200ms',
+        'filter-update': '150ms',
+        'accordion-toggle': '220ms',
+      },
+      transitionDelay: {
+        'button-hover': '0ms',
+        'filter-update': '0ms',
+        'accordion-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-hover': 'ease-out',
+        'filter-update': 'ease-out',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .btn-gold { transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
+    .btn-gold:hover:not(:disabled) { transform: scale(1.05) translateY(-2px); background-color: #D4AC38; box-shadow: 0 10px 24px -4px rgba(197, 155, 39, 0.42); }
+    .btn-gold:focus-visible { outline: 2px solid #C59B27; outline-offset: 3px; }
+    .glass-stage { position: relative; overflow: hidden; background: #061121; }
+    .glass-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.45; pointer-events: none; will-change: transform; }
+    .glass-blob-1 { width: 560px; height: 560px; background: radial-gradient(circle, #1F314D 0%, transparent 70%); top: 4%; left: -8%; animation: driftOne 26s ease-in-out infinite alternate; }
+    .glass-blob-2 { width: 640px; height: 640px; background: radial-gradient(circle, rgba(197, 155, 39, 0.16) 0%, transparent 70%); bottom: 6%; right: -8%; animation: driftOne 30s ease-in-out infinite alternate-reverse; }
+    @keyframes driftOne { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(55px, 35px, 0); } }
+    .glass-panel {
+      background: rgba(11, 31, 58, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+      transition: transform 200ms ease-out, border-color 200ms ease-out;
+    }
+    .glass-panel:hover { transform: translateY(-3px); border-color: rgba(197, 155, 39, 0.55); }
+    .glass-panel-gold { border-color: rgba(197, 155, 39, 0.48); }
+    .animations-paused .glass-blob { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) { .glass-blob { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-navy-deep text-light-on-primary font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Global Navigation -->
+  <header class="sticky top-0 z-40 bg-navy border-b border-light-primary-container">
+    <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6">
+      <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-3 text-light-on-primary">
+        <svg width="40" height="28" viewBox="0 0 40 28" fill="none" aria-hidden="true">
+          <line x1="6" y1="22" x2="34" y2="22" stroke="#C59B27" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round"></line>
+          <path d="M6 22 C 13 5, 27 5, 34 22" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="6" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
+          <circle cx="34" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
+        </svg>
+        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Bridgeline</span>
+      </a>
+      <nav aria-label="Primary navigation" class="flex items-center gap-8">
+        <a href="TripsDesktop.html" class="font-body text-body-sm text-gold border-b border-gold pb-0.5" data-design-text-token="body-sm">Trips</a>
+        <a href="../events-desktop/EventsDesktop.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Events</a>
+        <a href="../home-desktop/HomeDesktop.html#tracks" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Industry Tracks</a>
+        <a href="../home-desktop/HomeDesktop.html#about" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">About</a>
+        <a href="../home-desktop/HomeDesktop.html#alumni" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">For Alumni</a>
+      </nav>
+      <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
+        <span data-design-text-token="label-lg">Pre-Order</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 glass-stage">
+    <div class="glass-blob glass-blob-1" aria-hidden="true"></div>
+    <div class="glass-blob glass-blob-2" aria-hidden="true"></div>
+
+    <!-- Page Header + US City Route Map -->
+    <section class="relative z-10 max-w-7xl mx-auto px-8 pt-14 pb-10 grid grid-cols-12 gap-10 items-center border-b border-light-primary-container">
+      <div class="col-span-5 flex flex-col gap-4">
+        <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">2027–2028 Cohort Calendar</span>
+        <h1 class="font-headline text-display-lg text-light-on-primary" data-design-text-token="display-lg">City Site Visits</h1>
+        <p class="font-body text-body-lg text-light-on-primary-container" data-design-text-token="body-lg">
+          Filter upcoming alumni office visits by city, industry, or season. Members select up to three trips per academic year.
+        </p>
+      </div>
+
+      <!-- Simple US Map of Trip Cities -->
+      <div class="col-span-7 glass-panel glass-panel-gold rounded-md p-6">
+        <div class="flex items-center justify-between border-b border-light-primary-container pb-3 mb-4">
+          <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">US TRIP CITIES MAP (PLACEHOLDER)</span>
+          <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Click a city pin to filter</span>
+        </div>
+        <svg viewBox="0 0 680 260" class="w-full h-auto" role="img" aria-label="US map of Bridgeline trip cities">
+          <path d="M 48 62 L 220 44 L 460 54 L 620 42 L 642 98 L 580 185 L 545 232 L 430 198 L 340 228 L 260 202 L 155 198 L 62 162 Z" fill="#0B1F3A" stroke="#1F314D" stroke-width="2"></path>
+          <g fill="none" stroke="#C59B27" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.6">
+            <path d="M 92 146 Q 210 100 325 184"></path>
+            <path d="M 325 184 Q 385 110 425 96"></path>
+            <path d="M 425 96 Q 515 70 595 92"></path>
+            <path d="M 595 92 Q 585 120 568 134"></path>
+          </g>
+          <g class="cursor-pointer" data-city-pin="Los Angeles">
+            <circle cx="92" cy="146" r="7" fill="#C59B27"></circle>
+            <text x="92" y="168" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Los Angeles</text>
+          </g>
+          <g class="cursor-pointer" data-city-pin="Dallas">
+            <circle cx="325" cy="184" r="7" fill="#C59B27"></circle>
+            <text x="325" y="206" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Dallas</text>
+          </g>
+          <g class="cursor-pointer" data-city-pin="Chicago">
+            <circle cx="425" cy="96" r="7" fill="#C59B27"></circle>
+            <text x="425" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Chicago</text>
+          </g>
+          <g class="cursor-pointer" data-city-pin="New York">
+            <circle cx="595" cy="92" r="7" fill="#C59B27"></circle>
+            <text x="595" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">New York</text>
+          </g>
+          <g class="cursor-pointer" data-city-pin="Washington DC">
+            <circle cx="568" cy="134" r="7" fill="#C59B27"></circle>
+            <text x="568" y="154" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Washington DC</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Filter Controls + Trips Grid -->
+    <section class="relative z-10 max-w-7xl mx-auto px-8 py-12 flex flex-col gap-8">
+      <div class="glass-panel rounded p-6 grid grid-cols-3 gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">City</span>
+          <div id="filter-city" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="city" data-val="All" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer">All Cities</button>
+            <button type="button" data-filter="city" data-val="New York" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">New York</button>
+            <button type="button" data-filter="city" data-val="Los Angeles" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Los Angeles</button>
+            <button type="button" data-filter="city" data-val="Chicago" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Chicago</button>
+            <button type="button" data-filter="city" data-val="Dallas" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Dallas</button>
+            <button type="button" data-filter="city" data-val="Washington DC" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Washington DC</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Industry</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="industry" data-val="All" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer">All</button>
+            <button type="button" data-filter="industry" data-val="Finance" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Finance</button>
+            <button type="button" data-filter="industry" data-val="Tech" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Tech</button>
+            <button type="button" data-filter="industry" data-val="Consulting" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Consulting</button>
+            <button type="button" data-filter="industry" data-val="Policy" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Law &amp; Policy</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Season</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="season" data-val="All" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer">All Seasons</button>
+            <button type="button" data-filter="season" data-val="Fall" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Fall</button>
+            <button type="button" data-filter="season" data-val="Winter" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Winter</button>
+            <button type="button" data-filter="season" data-val="Spring" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Spring</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trip Cards Grid -->
+      <div id="trips-grid" class="grid grid-cols-3 gap-6 items-stretch">
+        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="New York" data-industry="Finance" data-season="Fall">
+          <header class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NEW YORK · FALL</span>
+              <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">4 spots left (Placeholder)</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Wall Street &amp; Markets Visit</h2>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host: Meridian Capital Partners (Placeholder) · Oct 18, 2027</p>
+          </header>
+          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+            Includes trading floor tour, 1-on-1 analyst coffee chats, and evening alumni reception.
+          </p>
+          <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Apply for Trip</span>
+          </a>
+        </article>
+
+        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Los Angeles" data-industry="Tech" data-season="Fall">
+          <header class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">LOS ANGELES · FALL</span>
+              <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">6 spots left (Placeholder)</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">LA Tech &amp; Media Visit</h2>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host: Pacific Horizon Studios (Placeholder) · Nov 8, 2027</p>
+          </header>
+          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+            Includes product design critiques, engineering leadership Q&amp;A, and founder dinner.
+          </p>
+          <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Apply for Trip</span>
+          </a>
+        </article>
+
+        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Chicago" data-industry="Consulting" data-season="Winter">
+          <header class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">CHICAGO · WINTER</span>
+              <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">5 spots left (Placeholder)</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Chicago Strategy &amp; Advisory</h2>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host: Lakefront Advisory Group (Placeholder) · Jan 24, 2028</p>
+          </header>
+          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+            Includes live case workshop, partner roundtable, and winter alumni mixer.
+          </p>
+          <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Apply for Trip</span>
+          </a>
+        </article>
+
+        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Dallas" data-industry="Finance" data-season="Winter">
+          <header class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">DALLAS · WINTER</span>
+              <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">7 spots left (Placeholder)</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Dallas Real Estate &amp; Capital</h2>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host: Lone Star Infrastructure (Placeholder) · Feb 14, 2028</p>
+          </header>
+          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+            Includes deal underwriting session, site tour, and Texas alumni dinner.
+          </p>
+          <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Apply for Trip</span>
+          </a>
+        </article>
+
+        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Washington DC" data-industry="Policy" data-season="Spring">
+          <header class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">DCA · SPRING</span>
+              <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">3 spots left (Placeholder)</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Capitol Hill &amp; Policy Forum</h2>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host: Potomac Policy Institute (Placeholder) · Mar 20, 2028</p>
+          </header>
+          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+            Includes Hill staffer briefings, think tank seminar, and Georgetown alumni reception.
+          </p>
+          <a href="../preorder-desktop/PreOrderDesktop.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Apply for Trip</span>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Black Footer -->
+  <footer class="bg-ink-black text-light-on-primary border-t border-gold">
+    <div class="max-w-7xl mx-auto px-8 py-12 flex items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <svg width="36" height="24" viewBox="0 0 40 28" fill="none" aria-hidden="true">
+          <line x1="6" y1="22" x2="34" y2="22" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.75"></line>
+          <path d="M6 22 C 13 5, 27 5, 34 22" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="6" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="34" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md">Bridgeline</span>
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-widest" data-design-text-token="label-sm">Build Your Network Now</span>
+        </div>
+      </div>
+      <a href="mailto:hello@bridgeline.org" class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">hello@bridgeline.org (Placeholder)</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var state = { city: 'All', industry: 'All', season: 'All' };
+      var chips = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.trip-card');
+
+      function applyFilters() {
+        cards.forEach(function (card) {
+          var matchCity = state.city === 'All' || card.dataset.city === state.city;
+          var matchInd = state.industry === 'All' || card.dataset.industry === state.industry;
+          var matchSeason = state.season === 'All' || card.dataset.season === state.season;
+          card.classList.toggle('hidden', !(matchCity && matchInd && matchSeason));
+        });
+      }
+
+      function setFilter(group, val) {
+        state[group] = val;
+        chips.forEach(function (c) {
+          if (c.dataset.filter === group) {
+            var active = c.dataset.val === val;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip px-3.5 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer'
+              : 'filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer';
+          }
+        });
+        applyFilters();
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          setFilter(chip.dataset.filter, chip.dataset.val);
+        });
+      });
+
+      document.querySelectorAll('[data-city-pin]').forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          setFilter('city', pin.dataset.cityPin);
+        });
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        document.body.classList.toggle('animations-paused', document.hidden);
+      });
+    })();
+  </script>
+
+
+</body></html>
