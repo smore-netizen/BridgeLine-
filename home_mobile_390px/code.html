@@ -241,29 +241,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">See how Bridgeline works</h2>
 
         <div class="bg-ink-black rounded overflow-hidden border border-light-primary-container">
-          <div class="aspect-video bg-navy-deep flex flex-col items-center justify-center p-6 text-center">
-            <button id="m-play-btn" type="button" aria-label="Play explainer video" class="w-12 h-12 rounded-full bg-gold text-ink-black flex items-center justify-center mb-3 cursor-pointer">
-              <span id="m-play-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
-            </button>
-            <p id="m-video-status" class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">MP4 Explainer Placeholder</p>
-            <span class="font-mono text-mono-sm text-gold pt-1" data-design-text-token="mono-sm">2:30</span>
-          </div>
-          <div class="bg-ink-black px-4 py-2.5 flex items-center justify-between gap-3 border-t border-light-primary-container">
-            <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">0:00 / 2:30</span>
-            <div class="flex-1 h-1 bg-navy rounded-full overflow-hidden">
-              <div class="w-1/4 h-full bg-gold rounded-full"></div>
-            </div>
-            <span class="material-symbols-outlined text-light-on-primary text-title-md" aria-hidden="true">fullscreen</span>
-          </div>
+          <video class="block w-full aspect-video bg-navy-deep" controls playsinline preload="metadata"
+                 poster="../media/explainer-poster.jpg" aria-label="Bridgeline explainer video">
+            <source src="../media/explainer.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="../media/explainer.mp4" class="text-gold underline">Download the MP4</a>.
+          </video>
         </div>
 
         <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">
-          How to apply, what a trip day looks like, and how industry tracks connect you to alumni.
+          A quick introduction to Bridgeline: alumni-hosted city trips and year-round industry tracks. Runtime 0:23.
         </p>
-        <button id="m-audio-btn" type="button" class="btn-navy w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-gold text-light-on-primary font-label text-label-sm cursor-pointer">
-          <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">headphones</span>
-          <span data-design-text-token="label-sm">MP3 Audio Walkthrough (2:30)</span>
-        </button>
       </section>
 
       <!-- Pre-Order Link Embed -->

@@ -365,60 +365,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Product Walkthrough</span>
               <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">See how Bridgeline works</h2>
             </div>
-            <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">RUN TIME · 2:30 (PLACEHOLDER)</span>
+            <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">RUN TIME · 0:23</span>
           </div>
 
-          <!-- 16:9 Video Player Container -->
+          <!-- 16:9 Explainer Video -->
           <div id="video-player-box" class="bg-ink-black rounded-md overflow-hidden border border-light-primary-container">
-            <div class="aspect-video relative flex flex-col items-center justify-center p-10 text-center bg-navy-deep">
-              <div class="w-16 h-16 rounded-full bg-gold text-ink-black flex items-center justify-center mb-4">
-                <button id="play-center-btn" type="button" aria-label="Play explainer video" class="btn-gold w-full h-full rounded-full flex items-center justify-center cursor-pointer">
-                  <span id="play-center-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
-                </button>
-              </div>
-              <p id="video-status-text" class="font-headline text-headline-md text-light-on-primary mb-2" data-design-text-token="headline-md">
-                MP4 Explainer Video Placeholder
-              </p>
-              <p class="font-body text-body-sm text-light-on-primary-container max-w-md" data-design-text-token="body-sm">
-                Walkthrough: how to apply, a full alumni trip day schedule, and how year-round industry tracks connect you to mentors.
-              </p>
-            </div>
-
-            <!-- Video Controls Bar -->
-            <div class="bg-ink-black px-6 py-3 flex items-center justify-between gap-4 border-t border-light-primary-container">
-              <div class="flex items-center gap-4">
-                <button id="play-bar-btn" type="button" aria-label="Play or pause video" class="text-light-on-primary hover:text-gold flex items-center cursor-pointer">
-                  <span id="play-bar-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
-                </button>
-                <button id="mute-btn" type="button" aria-label="Mute or unmute video" class="text-light-on-primary hover:text-gold flex items-center cursor-pointer">
-                  <span id="mute-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
-                </button>
-                <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">0:00 / 2:30</span>
-              </div>
-              <div class="flex-1 h-1.5 bg-navy rounded-full overflow-hidden">
-                <div id="video-progress" class="w-1/4 h-full bg-gold rounded-full"></div>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">MP4</span>
-                <button id="fullscreen-btn" type="button" aria-label="Toggle fullscreen" class="text-light-on-primary hover:text-gold flex items-center cursor-pointer">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fullscreen</span>
-                </button>
-              </div>
-            </div>
+            <video class="block w-full aspect-video bg-navy-deep" controls playsinline preload="metadata"
+                   poster="../media/explainer-poster.jpg" aria-label="Bridgeline explainer video">
+              <source src="../media/explainer.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="../media/explainer.mp4" class="text-gold underline">Download the MP4</a>.
+            </video>
           </div>
 
-          <!-- Caption + Optional MP3 Audio-Only Walkthrough -->
-          <div class="glass-panel rounded p-5 flex items-center justify-between gap-6">
-            <div class="flex flex-col gap-1">
-              <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
-                A two-minute walkthrough covering applications, a sample office visit day, and year-round mentor tracks.
-              </p>
-              <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">Swap in hosted MP4 URL or local file anytime · Runtime 2:30</span>
-            </div>
-            <button id="audio-toggle-btn" type="button" class="btn-navy-on-dark shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-gold text-light-on-primary font-label text-label-sm cursor-pointer">
-              <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">headphones</span>
-              <span id="audio-toggle-label" data-design-text-token="label-sm">Listen to MP3 Walkthrough (2:30)</span>
-            </button>
+          <!-- Caption -->
+          <div class="glass-panel rounded p-5">
+            <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+              A quick introduction to Bridgeline: alumni-hosted city trips and year-round industry tracks that help you build your network.
+            </p>
           </div>
         </div>
       </section>
@@ -770,41 +733,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      var playing = false;
-      var muted = false;
-      var audioMode = false;
-      var playCenterIcon = document.getElementById('play-center-icon');
-      var playBarIcon = document.getElementById('play-bar-icon');
-      var statusText = document.getElementById('video-status-text');
-      var muteIcon = document.getElementById('mute-icon');
-      var audioLabel = document.getElementById('audio-toggle-label');
       var urlInput = document.getElementById('preorder-url-input');
       var extLink = document.getElementById('external-preorder-link');
       var waitlistForm = document.getElementById('waitlist-form');
       var waitlistMsg = document.getElementById('waitlist-msg');
 
-      function togglePlay() {
-        playing = !playing;
-        playCenterIcon.textContent = playing ? 'pause' : 'play_arrow';
-        playBarIcon.textContent = playing ? 'pause' : 'play_arrow';
-        statusText.textContent = playing ? (audioMode ? 'Playing MP3 Narrated Walkthrough...' : 'Playing MP4 Explainer Video...') : 'MP4 Explainer Video Placeholder';
-      }
-
-      document.getElementById('play-center-btn').addEventListener('click', togglePlay);
-      document.getElementById('play-bar-btn').addEventListener('click', togglePlay);
-      document.getElementById('mute-btn').addEventListener('click', function () {
-        muted = !muted;
-        muteIcon.textContent = muted ? 'volume_off' : 'volume_up';
-      });
-      document.getElementById('fullscreen-btn').addEventListener('click', function () {
-        var box = document.getElementById('video-player-box');
-        if (box.requestFullscreen) { box.requestFullscreen().catch(function () {}); }
-      });
-      document.getElementById('audio-toggle-btn').addEventListener('click', function () {
-        audioMode = !audioMode;
-        audioLabel.textContent = audioMode ? 'Switch to MP4 Video Player' : 'Listen to MP3 Walkthrough (2:30)';
-        statusText.textContent = audioMode ? 'MP3 Audio-Only Narrated Walkthrough Ready' : 'MP4 Explainer Video Placeholder';
-      });
       urlInput.addEventListener('input', function () {
         if (urlInput.value.trim()) { extLink.href = urlInput.value.trim(); }
       });
