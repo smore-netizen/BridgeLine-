@@ -119,6 +119,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Brand name: gold with a moving shimmer */
+    .brand-shimmer { background: linear-gradient(100deg, #C59B27 0%, #D9B347 38%, #FFF3C9 50%, #D9B347 62%, #C59B27 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: brandShimmer 3.6s linear infinite; }
+    @keyframes brandShimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+    /* Pre-Order Now: glowing label */
+    .glow-text { text-shadow: 0 0 6px rgba(255, 243, 201, 0.95), 0 0 14px rgba(255, 236, 170, 0.75), 0 0 26px rgba(255, 224, 140, 0.55); animation: glowPulse 2.4s ease-in-out infinite; }
+    @keyframes glowPulse { 0%, 100% { text-shadow: 0 0 5px rgba(255, 243, 201, 0.85), 0 0 12px rgba(255, 236, 170, 0.6), 0 0 22px rgba(255, 224, 140, 0.4); } 50% { text-shadow: 0 0 8px rgba(255, 246, 214, 1), 0 0 18px rgba(255, 236, 170, 0.9), 0 0 34px rgba(255, 224, 140, 0.7); } }
+    @media (prefers-reduced-motion: reduce) { .brand-shimmer, .glow-text { animation: none; } }
     /* Type: Georgia headlines + Inter body */
     .font-headline, .font-display { letter-spacing: -0.01em; }
     .font-headline em, .font-display em { font-style: italic; color: #EEC14B; }
@@ -157,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <circle cx="6" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
           <circle cx="34" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
         </svg>
-        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">bridgeline</span>
+        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md"><span class="brand-shimmer">bridgeline</span></span>
       </a>
       <nav aria-label="Primary navigation" class="flex items-center gap-8">
         <a href="../trips_desktop_1440px/code.html" class="font-body text-body-sm text-gold border-b border-gold pb-0.5" data-design-text-token="body-sm">Trips</a>
@@ -310,7 +317,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <circle cx="34" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
         </svg>
         <div class="flex flex-col">
-          <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md">bridgeline</span>
+          <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md"><span class="brand-shimmer">bridgeline</span></span>
           <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-widest" data-design-text-token="label-sm">Build Your Network Now</span>
         </div>
       </div>

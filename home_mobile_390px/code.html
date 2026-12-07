@@ -119,6 +119,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Brand name: gold with a moving shimmer */
+    .brand-shimmer { background: linear-gradient(100deg, #C59B27 0%, #D9B347 38%, #FFF3C9 50%, #D9B347 62%, #C59B27 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: brandShimmer 3.6s linear infinite; }
+    @keyframes brandShimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+    /* Pre-Order Now: glowing label */
+    .glow-text { text-shadow: 0 0 6px rgba(255, 243, 201, 0.95), 0 0 14px rgba(255, 236, 170, 0.75), 0 0 26px rgba(255, 224, 140, 0.55); animation: glowPulse 2.4s ease-in-out infinite; }
+    @keyframes glowPulse { 0%, 100% { text-shadow: 0 0 5px rgba(255, 243, 201, 0.85), 0 0 12px rgba(255, 236, 170, 0.6), 0 0 22px rgba(255, 224, 140, 0.4); } 50% { text-shadow: 0 0 8px rgba(255, 246, 214, 1), 0 0 18px rgba(255, 236, 170, 0.9), 0 0 34px rgba(255, 224, 140, 0.7); } }
+    @media (prefers-reduced-motion: reduce) { .brand-shimmer, .glow-text { animation: none; } }
     /* Type: Georgia headlines + Inter body */
     .font-headline, .font-display { letter-spacing: -0.01em; }
     .font-headline em, .font-display em { font-style: italic; color: #EEC14B; }
@@ -185,7 +192,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <circle cx="6" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
           <circle cx="34" cy="22" r="3.2" fill="#0B1F3A" stroke="#C59B27" stroke-width="2"></circle>
         </svg>
-        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">bridgeline</span>
+        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md"><span class="brand-shimmer">bridgeline</span></span>
       </a>
 
       <div class="flex items-center gap-3">
@@ -213,7 +220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section class="relative z-10 flex flex-col items-center justify-center text-center px-6 min-h-[calc(100svh-64px)] gap-8 border-b border-gold gap-8 py-12">
       <h1 class="landing-title landing-rise font-headline text-light-on-primary text-balance">build your <em>network</em> now</h1>
       <a href="../pre_order_mobile_390px/code.html" class="btn-gold inline-flex items-center justify-center gap-2 px-8 py-4 rounded-sm bg-gold text-ink-black font-label text-title-md">
-        <span>Pre-Order Now</span>
+        <span class="glow-text">Pre-Order Now</span>
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
       </a>
     </section>
@@ -270,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Explainer Video Section -->
       <section class="relative z-10 px-5 py-12 border-b border-light-primary-container flex flex-col gap-4">
         <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Product Walkthrough</span>
-        <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">See how bridgeline works</h2>
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">See how <span class="brand-shimmer">bridgeline</span> works</h2>
 
         <div class="bg-ink-black rounded overflow-hidden border border-light-primary-container">
           <video class="block w-full aspect-video bg-navy-deep" controls playsinline preload="metadata"
@@ -282,7 +289,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">
-          A quick introduction to bridgeline: alumni-hosted city trips and year-round industry tracks. Runtime 0:23.
+          A quick introduction to <span class="brand-shimmer">bridgeline</span>: alumni-hosted city trips and year-round industry tracks. Runtime 0:23.
         </p>
       </section>
 
@@ -411,7 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Students: reserve a founding spot. Alumni: host a small group of students for an afternoon.</p>
           <div class="flex flex-col gap-3">
             <a href="../pre_order_mobile_390px/code.html" class="btn-gold w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
-              <span data-design-text-token="label-lg">Pre-Order Now</span>
+              <span class="glow-text" data-design-text-token="label-lg">Pre-Order Now</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZdVF35lyu-jEFAciDlO2bbQmY2ET7C_yKbUqkbDeHUtsH6g/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-navy w-full inline-flex items-center justify-center gap-2 py-3 rounded-sm border border-light-on-primary-container bg-navy-deep text-light-on-primary font-label text-label-lg">
@@ -435,7 +442,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <circle cx="34" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
       </svg>
       <div class="flex flex-col">
-        <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md">bridgeline</span>
+        <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md"><span class="brand-shimmer">bridgeline</span></span>
         <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-widest" data-design-text-token="label-sm">Build Your Network Now</span>
       </div>
     </div>
