@@ -336,15 +336,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Spots Available -->
             <p class="font-body text-body-md text-gold" data-design-text-token="body-md">Only 20 spots available</p>
-
-            <!-- Editable External Pre-Order URL Field -->
-            <label class="w-full text-left flex flex-col gap-1.5 pt-2">
-              <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">External Pre-Order Page URL</span>
-              <div class="relative flex items-center">
-                <span class="material-symbols-outlined absolute left-3 text-gold text-title-md" aria-hidden="true">link</span>
-                <input id="preorder-url-input" type="url" value="https://tally.so/r/4ax6Oo" class="w-full pl-10 pr-4 py-2.5 rounded-sm bg-navy-deep border border-light-primary-container text-light-on-primary font-mono text-mono-sm focus:border-gold focus:ring-2 focus:ring-gold focus:outline-none">
-              </div>
-            </label>
           </div>
         </div>
       </section>
@@ -608,12 +599,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      var urlInput = document.getElementById('preorder-url-input');
-      var extLink = document.getElementById('external-preorder-link');
-
-      urlInput.addEventListener('input', function () {
-        if (urlInput.value.trim()) { extLink.href = urlInput.value.trim(); }
-      });
 
       // Background video: respect reduced motion, pause while tab hidden
       var heroVideo = document.getElementById('hero-video');
