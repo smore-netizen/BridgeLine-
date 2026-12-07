@@ -125,10 +125,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     /* Brand name: gold with a moving shimmer */
     .brand-shimmer { background: linear-gradient(100deg, #C59B27 0%, #D9B347 38%, #FFF3C9 50%, #D9B347 62%, #C59B27 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: brandShimmer 3.6s linear infinite; }
     @keyframes brandShimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
-    /* Pre-Order Now: glowing label */
-    .glow-text { text-shadow: 0 0 6px rgba(255, 243, 201, 0.95), 0 0 14px rgba(255, 236, 170, 0.75), 0 0 26px rgba(255, 224, 140, 0.55); animation: glowPulse 2.4s ease-in-out infinite; }
-    @keyframes glowPulse { 0%, 100% { text-shadow: 0 0 5px rgba(255, 243, 201, 0.85), 0 0 12px rgba(255, 236, 170, 0.6), 0 0 22px rgba(255, 224, 140, 0.4); } 50% { text-shadow: 0 0 8px rgba(255, 246, 214, 1), 0 0 18px rgba(255, 236, 170, 0.9), 0 0 34px rgba(255, 224, 140, 0.7); } }
-    @media (prefers-reduced-motion: reduce) { .brand-shimmer, .glow-text { animation: none; } }
+    /* Pre-Order Now: a sweep of light across the button on hover */
+    .btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-shine::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: -70%; width: 50%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 250, 230, 0.85) 50%, rgba(255, 255, 255, 0) 100%); transform: skewX(-20deg); pointer-events: none; z-index: 1; }
+    .btn-shine > * { position: relative; z-index: 2; }
+    .btn-shine:hover::after, .btn-shine:focus-visible::after { animation: btnShine 850ms ease-out; }
+    .btn-shine:hover, .btn-shine:focus-visible { box-shadow: 0 0 0 1px rgba(255, 243, 201, 0.5), 0 10px 28px -6px rgba(238, 193, 75, 0.6); }
+    @keyframes btnShine { from { left: -70%; } to { left: 130%; } }
+    @media (prefers-reduced-motion: reduce) { .brand-shimmer, .btn-shine::after { animation: none !important; } }
     /* Type: Georgia headlines + Inter body */
     .font-headline, .font-display { letter-spacing: -0.01em; }
     .font-headline em, .font-display em { font-style: italic; color: #EEC14B; }
@@ -440,8 +444,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">Ready to step inside the room?</h2>
           <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Students: reserve a founding spot. Alumni: host a small group of students for an afternoon.</p>
           <div class="flex flex-col gap-3">
-            <a href="../pre_order_mobile_390px/code.html" class="btn-gold w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
-              <span class="glow-text" data-design-text-token="label-lg">Pre-Order Now</span>
+            <a href="../pre_order_mobile_390px/code.html" class="btn-shine btn-gold w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
+              <span data-design-text-token="label-lg">Pre-Order Now</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZdVF35lyu-jEFAciDlO2bbQmY2ET7C_yKbUqkbDeHUtsH6g/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-navy w-full inline-flex items-center justify-center gap-2 py-3 rounded-sm border border-light-on-primary-container bg-navy-deep text-light-on-primary font-label text-label-lg">
