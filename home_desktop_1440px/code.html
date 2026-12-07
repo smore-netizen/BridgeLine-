@@ -156,11 +156,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 36px -8px rgba(0, 0, 0, 0.45);
     }
     .glass-panel-gold { border-color: rgba(197, 155, 39, 0.48); }
-    .hero-node-pulse { transition: r 300ms ease-out, opacity 300ms ease-out; }
+    /* Hero video + frosted glass panels (video shows through) */
+    .hero-video-scrim { background: linear-gradient(90deg, rgba(6, 17, 33, 0.55) 0%, rgba(6, 17, 33, 0.2) 55%, rgba(6, 17, 33, 0.35) 100%), linear-gradient(180deg, rgba(6, 17, 33, 0) 60%, rgba(6, 17, 33, 0.6) 100%); }
+    .hero-glass {
+      background: rgba(28, 32, 40, 0.38);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      border: 1px solid rgba(238, 193, 75, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 48px -16px rgba(0, 0, 0, 0.5);
+    }
+    .hero-glass-inner {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
     .animations-paused .glass-blob, .animations-paused svg * { animation-play-state: paused !important; }
     @media (prefers-reduced-motion: reduce) {
       .glass-blob { animation: none !important; }
-      #hero-airplane, #hero-trail { display: none !important; }
+      .hero-video { display: none !important; }
     }
   </style>
 </head>
@@ -198,90 +212,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Hero Section with Animated 24-Node US Network & Airplane -->
     <section class="hero-gradient text-light-on-primary border-b border-gold relative overflow-hidden">
-      <!-- Animated Network SVG Background -->
-      <svg id="hero-network-svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-80">
-        <defs>
-          <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#EEC14B" stop-opacity="0.9"></stop>
-            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"></stop>
-          </radialGradient>
-        </defs>
-        <!-- Faint Network Mesh Lines -->
-        <g stroke="#C59B27" stroke-opacity="0.18" stroke-width="1">
-          <line x1="120" y1="420" x2="290" y2="290"></line><line x1="290" y1="290" x2="460" y2="460"></line>
-          <line x1="460" y1="460" x2="670" y2="230"></line><line x1="670" y1="230" x2="860" y2="170"></line>
-          <line x1="860" y1="170" x2="1080" y2="280"></line><line x1="1080" y1="280" x2="1280" y2="210"></line>
-          <line x1="1280" y1="210" x2="1190" y2="340"></line><line x1="1190" y1="340" x2="960" y2="410"></line>
-          <line x1="960" y1="410" x2="720" y2="490"></line><line x1="720" y1="490" x2="540" y2="350"></line>
-          <line x1="540" y1="350" x2="360" y2="180"></line><line x1="360" y1="180" x2="190" y2="160"></line>
-          <line x1="190" y1="160" x2="120" y2="420"></line><line x1="670" y1="230" x2="540" y2="350"></line>
-          <line x1="860" y1="170" x2="960" y2="410"></line><line x1="1080" y1="280" x2="1190" y2="340"></line>
-          <line x1="290" y1="290" x2="360" y2="180"></line><line x1="1280" y1="210" x2="1360" y2="130"></line>
-          <line x1="1360" y1="130" x2="1080" y2="280"></line><line x1="460" y1="460" x2="720" y2="490"></line>
-        </g>
-
-        <!-- Primary Curved Dotted City Routes -->
-        <g fill="none" stroke="#C59B27" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6">
-          <path id="route-0" d="M 180 410 Q 330 330 480 450"></path>
-          <path id="route-1" d="M 480 450 Q 670 300 840 190"></path>
-          <path id="route-2" d="M 840 190 Q 1060 120 1260 200"></path>
-          <path id="route-3" d="M 1260 200 Q 1240 280 1180 330"></path>
-          <path id="route-4" d="M 1180 330 Q 680 520 180 410"></path>
-        </g>
-
-        <!-- 24 Ambient & City Network Nodes -->
-        <g fill="#C59B27">
-          <circle cx="120" cy="420" r="2.5" opacity="0.45"></circle><circle cx="290" cy="290" r="3" opacity="0.5"></circle>
-          <circle cx="360" cy="180" r="2.5" opacity="0.4"></circle><circle cx="190" cy="160" r="2" opacity="0.35"></circle>
-          <circle cx="540" cy="350" r="3" opacity="0.45"></circle><circle cx="670" cy="230" r="2.5" opacity="0.5"></circle>
-          <circle cx="720" cy="490" r="2.5" opacity="0.4"></circle><circle cx="960" cy="410" r="3" opacity="0.45"></circle>
-          <circle cx="1080" cy="280" r="2.5" opacity="0.5"></circle><circle cx="1360" cy="130" r="2.5" opacity="0.4"></circle>
-          <circle cx="80" cy="240" r="2" opacity="0.35"></circle><circle cx="230" cy="510" r="2" opacity="0.35"></circle>
-          <circle cx="410" cy="110" r="2" opacity="0.35"></circle><circle cx="600" cy="120" r="2.5" opacity="0.4"></circle>
-          <circle cx="760" cy="310" r="2" opacity="0.35"></circle><circle cx="920" cy="100" r="2" opacity="0.35"></circle>
-          <circle cx="1020" cy="510" r="2.5" opacity="0.4"></circle><circle cx="1140" cy="140" r="2" opacity="0.35"></circle>
-          <circle cx="1320" cy="440" r="2.5" opacity="0.4"></circle>
-        </g>
-
-        <!-- 5 Key US City Nodes (LAX, DFW, ORD, NYC, DCA) -->
-        <g id="city-nodes">
-          <g id="city-0">
-            <circle cx="180" cy="410" r="14" fill="url(#nodeGlow)" opacity="0.45"></circle>
-            <circle cx="180" cy="410" r="5" fill="#C59B27" class="hero-node-pulse"></circle>
-            <text x="180" y="434" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11" opacity="0.8">LAX · Los Angeles</text>
-          </g>
-          <g id="city-1">
-            <circle cx="480" cy="450" r="14" fill="url(#nodeGlow)" opacity="0.45"></circle>
-            <circle cx="480" cy="450" r="5" fill="#C59B27" class="hero-node-pulse"></circle>
-            <text x="480" y="474" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11" opacity="0.8">DFW · Dallas</text>
-          </g>
-          <g id="city-2">
-            <circle cx="840" cy="190" r="14" fill="url(#nodeGlow)" opacity="0.45"></circle>
-            <circle cx="840" cy="190" r="5" fill="#C59B27" class="hero-node-pulse"></circle>
-            <text x="840" y="172" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11" opacity="0.8">ORD · Chicago</text>
-          </g>
-          <g id="city-3">
-            <circle cx="1260" cy="200" r="14" fill="url(#nodeGlow)" opacity="0.45"></circle>
-            <circle cx="1260" cy="200" r="5" fill="#C59B27" class="hero-node-pulse"></circle>
-            <text x="1260" y="182" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11" opacity="0.8">NYC · New York</text>
-          </g>
-          <g id="city-4">
-            <circle cx="1180" cy="330" r="14" fill="url(#nodeGlow)" opacity="0.45"></circle>
-            <circle cx="1180" cy="330" r="5" fill="#C59B27" class="hero-node-pulse"></circle>
-            <text x="1180" y="354" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11" opacity="0.8">DCA · Washington DC</text>
-          </g>
-        </g>
-
-        <!-- Fading Trail & Flying Gold Airplane -->
-        <path id="hero-trail" d="M 1097.6 359.3 Q 1010.0 385.9 921.2 408.3" stroke="#EEC14B" stroke-width="2" stroke-opacity="0.65" fill="none" stroke-linecap="round"></path>
-        <g id="hero-airplane" transform="translate(921.2,408.3) rotate(167.3)">
-          <path d="M10 0 L-6 -5 L-3 0 L-6 5 Z" fill="#EEC14B"></path>
-        </g>
-      </svg>
+      <!-- Background Video: gold airplane flying LA → Chicago → NYC -->
+      <video id="hero-video" class="hero-video absolute inset-0 w-full h-full object-cover pointer-events-none" autoplay muted loop playsinline preload="auto" poster="../media/hero-bg-poster.jpg" aria-hidden="true">
+        <source src="../media/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 pointer-events-none hero-video-scrim" aria-hidden="true"></div>
 
       <!-- Hero Foreground Content (Above Animation) -->
       <div class="relative z-10 max-w-7xl mx-auto px-8 py-20 grid grid-cols-12 gap-12 items-center">
-        <div class="col-span-7 flex flex-col gap-6 bg-navy-deep/75 p-8 rounded-md border border-light-primary-container">
+        <div class="col-span-7 flex flex-col gap-6 hero-glass p-8 rounded-md">
           <p class="font-label text-label-sm text-gold uppercase tracking-widest" data-design-text-token="label-sm">
             Build Your Network Now
           </p>
@@ -304,8 +243,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Route-Line & Bridge Signature Motif -->
         <div class="col-span-5">
-          <div class="glass-panel glass-panel-gold rounded-md p-8 flex flex-col gap-6">
-            <div class="flex items-center justify-between border-b border-light-primary-container pb-4">
+          <div class="hero-glass rounded-md p-8 flex flex-col gap-6">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
               <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">2027 ROUTE CORRIDORS</span>
               <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">US · COAST TO COAST</span>
             </div>
@@ -320,16 +259,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <text x="200" y="160" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11">ORD</text>
               <text x="360" y="160" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11">NYC</text>
             </svg>
-            <div class="grid grid-cols-3 gap-4 border-t border-light-primary-container pt-4">
-              <div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="hero-glass-inner rounded p-3">
                 <p class="font-headline text-headline-md text-gold tabular-nums" data-design-text-token="headline-md">3</p>
                 <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Trips per year</p>
               </div>
-              <div>
-                <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">14</p>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host cities (Placeholder)</p>
+              <div class="hero-glass-inner rounded p-3">
+                <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">5</p>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host cities</p>
               </div>
-              <div>
+              <div class="hero-glass-inner rounded p-3">
                 <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">1:6</p>
                 <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Mentor ratio</p>
               </div>
@@ -401,16 +340,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
             </a>
 
-            <!-- Progress Bar -->
-            <div class="w-full flex flex-col gap-1.5">
-              <div class="flex items-center justify-between font-body text-body-sm text-light-on-primary-container">
-                <span data-design-text-token="body-sm">Limited founding spots available</span>
-                <span class="font-mono text-mono-sm text-gold tabular-nums" data-design-text-token="mono-sm">78 / 100 claimed (Placeholder)</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-navy overflow-hidden border border-light-primary-container">
-                <div class="h-full bg-gold rounded-full" style="width: 78%;"></div>
-              </div>
-            </div>
+            <!-- Spots Available -->
+            <p class="font-body text-body-md text-gold" data-design-text-token="body-md">Only 20 spots available</p>
 
             <!-- Editable External Pre-Order URL Field -->
             <label class="w-full text-left flex flex-col gap-1.5 pt-2">
@@ -487,10 +418,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NYC · FINANCE</span>
-                  <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">4 spots left (Placeholder)</span>
                 </div>
                 <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">New York Wall Street Visit</h3>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Meridian Capital Partners (Placeholder) · Oct 18</p>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Oct 18</p>
               </header>
               <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
                 Trading floor briefing, analyst coffee chats, and evening alumni reception.
@@ -506,10 +436,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">LAX · PRODUCT &amp; AI</span>
-                  <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">6 spots left (Placeholder)</span>
                 </div>
                 <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Los Angeles Tech &amp; Media</h3>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Pacific Horizon Studios (Placeholder) · Nov 8</p>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Nov 8</p>
               </header>
               <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
                 Product design critiques, engineering leadership Q&amp;A, and founder dinner.
@@ -525,10 +454,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">ORD · CONSULTING</span>
-                  <span class="px-3 py-1 rounded-full bg-gold text-ink-black font-label text-label-sm" data-design-text-token="label-sm">5 spots left (Placeholder)</span>
                 </div>
                 <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Chicago Strategy &amp; Ops</h3>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Lakefront Advisory Group (Placeholder) · Jan 24</p>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Jan 24</p>
               </header>
               <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
                 Live case workshop, partner roundtable, and winter alumni mixer.
@@ -603,58 +531,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Curated city trips per year</span>
           </div>
           <div class="glass-panel rounded p-6 flex flex-col gap-1">
-            <span class="font-headline text-display-lg text-light-on-primary tabular-nums" data-design-text-token="display-lg">120+</span>
-            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Alumni mentors (Placeholder)</span>
+            <span class="font-headline text-display-lg text-light-on-primary tabular-nums" data-design-text-token="display-lg">5</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Industry tracks</span>
           </div>
           <div class="glass-panel rounded p-6 flex flex-col gap-1">
-            <span class="font-headline text-display-lg text-light-on-primary tabular-nums" data-design-text-token="display-lg">14</span>
-            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">US partner cities (Placeholder)</span>
+            <span class="font-headline text-display-lg text-light-on-primary tabular-nums" data-design-text-token="display-lg">5</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host cities</span>
           </div>
           <div class="glass-panel glass-panel-gold rounded p-6 flex flex-col gap-1">
-            <span class="font-headline text-display-lg text-gold tabular-nums" data-design-text-token="display-lg">94%</span>
-            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Landed interviews (Placeholder)</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Testimonials -->
-      <section class="relative z-10 py-20 border-b border-light-primary-container">
-        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-10">
-          <div class="flex flex-col gap-2">
-            <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Member Stories (Placeholder)</span>
-            <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Real rooms, real referrals</h2>
-          </div>
-
-          <div class="grid grid-cols-3 gap-6 items-stretch">
-            <blockquote class="glass-panel rounded p-8 flex flex-col justify-between gap-6 h-full">
-              <p class="font-body text-body-md text-light-on-primary text-pretty" data-design-text-token="body-md">
-                “Walking into a Manhattan trading desk with four other students and two alumni hosts turned cold LinkedIn messages into my summer internship.”
-              </p>
-              <footer class="border-t border-light-primary-container pt-4">
-                <p class="font-title text-title-md text-gold" data-design-text-token="title-md">Maya Lin ’27 (Placeholder)</p>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Economics, University of Michigan</p>
-              </footer>
-            </blockquote>
-
-            <blockquote class="glass-panel rounded p-8 flex flex-col justify-between gap-6 h-full">
-              <p class="font-body text-body-md text-light-on-primary text-pretty" data-design-text-token="body-md">
-                “The Los Angeles product critique gave me portfolio feedback I never would have gotten on campus. I stayed in touch with my mentor all spring.”
-              </p>
-              <footer class="border-t border-light-primary-container pt-4">
-                <p class="font-title text-title-md text-gold" data-design-text-token="title-md">Devon Brooks ’26 (Placeholder)</p>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Computer Science, UT Austin</p>
-              </footer>
-            </blockquote>
-
-            <blockquote class="glass-panel rounded p-8 flex flex-col justify-between gap-6 h-full">
-              <p class="font-body text-body-md text-light-on-primary text-pretty" data-design-text-token="body-md">
-                “Hosting six prepared undergraduates for an afternoon is the highest-leverage way I give back to my alma mater all year.”
-              </p>
-              <footer class="border-t border-light-primary-container pt-4">
-                <p class="font-title text-title-md text-gold" data-design-text-token="title-md">Elena Rostova (Placeholder)</p>
-                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">VP Product, Alumni Host · Chicago</p>
-              </footer>
-            </blockquote>
+            <span class="font-headline text-display-lg text-gold tabular-nums" data-design-text-token="display-lg">20</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Founding spots</span>
           </div>
         </div>
       </section>
@@ -707,7 +593,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="mailto:hello@bridgeline.org" class="font-mono text-mono-sm text-gold hover:underline pt-1" data-design-text-token="mono-sm">hello@bridgeline.org (Placeholder)</a>
       </div>
 
-      <div class="col-span-3 flex flex-col gap-2">
+      <div class="col-span-4 flex flex-col gap-2">
         <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Program</span>
         <a href="../trips_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Trips</a>
         <a href="../events_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Events</a>
@@ -715,14 +601,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../pre_order_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Pre-Order</a>
       </div>
 
-      <div class="col-span-3 flex flex-col gap-2">
-        <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">University Partners (Placeholder)</span>
-        <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">University of Michigan Career Center</span>
-        <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">UC Berkeley Alumni Network</span>
-        <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">UT Austin Undergraduate Office</span>
-      </div>
-
-      <div class="col-span-2 flex flex-col gap-2">
+      <div class="col-span-4 flex flex-col gap-2">
         <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Connect</span>
         <a href="#linkedin" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">LinkedIn</a>
         <a href="#instagram" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Instagram</a>
@@ -747,72 +626,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         waitlistMsg.classList.remove('hidden');
       });
 
-      // Lightweight Hero Airplane & Route Animation (pauses when tab is hidden, respects reduced motion)
+      // Background video: respect reduced motion, pause while tab hidden
+      var heroVideo = document.getElementById('hero-video');
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var routes = [
-        document.getElementById('route-0'),
-        document.getElementById('route-1'),
-        document.getElementById('route-2'),
-        document.getElementById('route-3'),
-        document.getElementById('route-4')
-      ];
-      var airplane = document.getElementById('hero-airplane');
-      var trail = document.getElementById('hero-trail');
-      var cityDots = [
-        document.querySelector('#city-0 .hero-node-pulse'),
-        document.querySelector('#city-1 .hero-node-pulse'),
-        document.querySelector('#city-2 .hero-node-pulse'),
-        document.querySelector('#city-3 .hero-node-pulse'),
-        document.querySelector('#city-4 .hero-node-pulse')
-      ];
-      var routeIndex = 0;
-      var startTime = null;
-      var legDuration = 4200;
-      var rafId = null;
-
-      function animatePlane(ts) {
-        if (document.hidden || reducedMotion) return;
-        if (!startTime) startTime = ts;
-        var elapsed = ts - startTime;
-        var t = Math.min(elapsed / legDuration, 1);
-        var path = routes[routeIndex];
-        var totalLen = path.getTotalLength();
-        var pt = path.getPointAtLength(t * totalLen);
-        var prevPt = path.getPointAtLength(Math.max(0, t * totalLen - 4));
-        var angle = Math.atan2(pt.y - prevPt.y, pt.x - prevPt.x) * (180 / Math.PI);
-        airplane.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ') rotate(' + angle.toFixed(1) + ')');
-
-        var trailStart = Math.max(0, t - 0.18) * totalLen;
-        var p1 = path.getPointAtLength(trailStart);
-        var p2 = path.getPointAtLength(((trailStart + t * totalLen) / 2));
-        trail.setAttribute('d', 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1) + ' ' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1));
-
-        if (t >= 1) {
-          var destIdx = (routeIndex + 1) % cityDots.length;
-          var dot = cityDots[destIdx];
-          if (dot) {
-            dot.setAttribute('r', '9');
-            setTimeout(function () { dot.setAttribute('r', '5'); }, 450);
-          }
-          routeIndex = destIdx;
-          startTime = ts;
-        }
-        rafId = requestAnimationFrame(animatePlane);
-      }
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          document.body.classList.add('animations-paused');
-          if (rafId) cancelAnimationFrame(rafId);
-        } else {
-          document.body.classList.remove('animations-paused');
-          startTime = null;
-          if (!reducedMotion) rafId = requestAnimationFrame(animatePlane);
-        }
-      });
-
-      if (!reducedMotion && !document.hidden) {
-        rafId = requestAnimationFrame(animatePlane);
+      if (heroVideo) {
+        if (reducedMotion) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
+        document.addEventListener('visibilitychange', function () {
+          document.body.classList.toggle('animations-paused', document.hidden);
+          if (reducedMotion) return;
+          if (document.hidden) heroVideo.pause(); else heroVideo.play().catch(function () {});
+        });
       }
     })();
   </script>
