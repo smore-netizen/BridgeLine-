@@ -67,36 +67,36 @@ colors:
 
 ## Typography
 
-An editorial pairing: **Newsreader** (a tight, optical-size serif, set with negative tracking and gold italics for accent words) gives headlines weight and confidence, **Inter** provides clean, highly scannable sans-serif legibility for body copy and controls, and **Spline Sans Mono** handles tabular numbers, video runtimes, and route codes.
+A classic pairing: **Georgia** (a sturdy, highly legible serif, with gold italics for accent words) for headlines, **Inter** for clean, highly scannable body copy and controls, and **Spline Sans Mono** for tabular numbers, video runtimes, and route codes.
 
 ```yaml
 typography:
   display-lg:
-    fontFamily: "Newsreader"
+    fontFamily: "Georgia"
     fontSize: 60px
     fontWeight: 600
     lineHeight: 66px
     letterSpacing: -0.75px
   display-lg-mobile:
-    fontFamily: "Newsreader"
+    fontFamily: "Georgia"
     fontSize: 32px
     fontWeight: 600
     lineHeight: 38px
     letterSpacing: -0.25px
   headline-lg:
-    fontFamily: "Newsreader"
+    fontFamily: "Georgia"
     fontSize: 40px
     fontWeight: 600
     lineHeight: 46px
     letterSpacing: -0.5px
   headline-lg-mobile:
-    fontFamily: "Newsreader"
+    fontFamily: "Georgia"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 34px
     letterSpacing: -0.25px
   headline-md:
-    fontFamily: "Newsreader"
+    fontFamily: "Georgia"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 34px
