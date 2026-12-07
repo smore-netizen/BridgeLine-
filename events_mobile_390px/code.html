@@ -135,11 +135,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     /* Type: Georgia headlines + Inter body */
     .font-headline, .font-display { letter-spacing: -0.01em; }
     .font-headline em, .font-display em { font-style: italic; color: #EEC14B; }
-    .glass-stage { position: relative; overflow: hidden; background: #061121; }
-    .glass-panel { background: rgba(11, 31, 58, 0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+    /* Full-page background video (below the 64px top bar) */
+    .page-bg { position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #061121; }
+    .page-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-bg-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 17, 33, 0.45) 0%, rgba(6, 17, 33, 0.6) 100%); }
+    .glass-stage { position: relative; }
+    .glass-panel {
+      background: rgba(28, 32, 40, 0.4);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px -14px rgba(0, 0, 0, 0.5);
+      transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+    }
   </style>
 </head>
 <body class="bg-navy-deep text-light-on-primary font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Full-page background video: fixed behind everything below the top bar -->
+  <div class="page-bg" aria-hidden="true">
+    <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="auto" poster="../media/hero-bg-poster.jpg">
+      <source src="../media/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="page-bg-scrim"></div>
+  </div>
 
   <header class="sticky top-0 z-40 bg-navy border-b border-light-primary-container px-5 h-16 flex items-center justify-between">
     <a href="../home_mobile_390px/code.html" class="flex items-center gap-2.5 text-light-on-primary">
@@ -156,7 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </a>
   </header>
 
-  <main class="flex-1 glass-stage px-5 py-10 flex flex-col gap-6">
+  <main class="flex-1 relative z-10 glass-stage px-5 py-10 flex flex-col gap-6">
     <div class="flex flex-col gap-2">
       <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Year-Round Programming</span>
       <h1 class="font-headline text-display-lg-mobile text-light-on-primary" data-design-text-token="display-lg-mobile">Events Calendar</h1>
@@ -206,7 +225,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </main>
 
-  <footer class="bg-ink-black text-light-on-primary border-t border-gold px-5 py-8 flex flex-col gap-3">
+  <footer class="relative z-10 bg-ink-black text-light-on-primary border-t border-gold px-5 py-8 flex flex-col gap-3">
     <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md"><span class="brand-shimmer">bridgeline</span></span>
     <a href="mailto:hello@bridgeline.org" class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">hello@bridgeline.org (Placeholder)</a>
   </footer>
@@ -230,4 +249,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script>
+    // Background video: still for reduced motion, paused while the tab is hidden
+    (function () {
+      var v = document.getElementById('hero-video');
+      if (!v) return;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { v.removeAttribute('autoplay'); v.pause(); return; }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) v.pause(); else v.play().catch(function () {});
+      });
+    })();
+  </script>
 </body></html>
