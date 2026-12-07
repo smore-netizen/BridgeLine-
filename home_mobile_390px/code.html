@@ -82,11 +82,11 @@ globalThis.tailwind.config = {
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
-        'display-lg': ['72px', { lineHeight: '78px', letterSpacing: '-1px', fontWeight: '600' }],
-        'display-lg-mobile': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
         'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
         'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
         'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
@@ -158,7 +158,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) {
       .glass-blob { animation: none !important; }
     }
-    .landing-title { font-size: clamp(44px, 13vw, 64px); line-height: 1.02; letter-spacing: -0.015em; font-weight: 600; text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55); }
+    .landing-title { font-size: clamp(34px, 10vw, 44px); line-height: 1.05; letter-spacing: -0.015em; font-weight: 600; text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55); }
     .page-bg-scrim { background: radial-gradient(ellipse at center, rgba(6, 17, 33, 0.55) 0%, rgba(6, 17, 33, 0.35) 70%, rgba(6, 17, 33, 0.5) 100%); }
     .landing-rise { animation: rise 900ms cubic-bezier(0.2, 0, 0, 1) both; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px); letter-spacing: 0.01em; } to { opacity: 1; transform: none; } }
