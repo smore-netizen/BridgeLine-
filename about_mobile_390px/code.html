@@ -119,6 +119,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Section jumps land below the sticky top bar */
+    html { scroll-padding-top: 84px; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     /* Brand name: gold with a moving shimmer */
     .brand-shimmer { background: linear-gradient(100deg, #C59B27 0%, #D9B347 38%, #FFF3C9 50%, #D9B347 62%, #C59B27 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: brandShimmer 3.6s linear infinite; }
     @keyframes brandShimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
@@ -203,7 +206,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav id="mobile-drawer" aria-label="Mobile navigation" class="hidden bg-navy-deep border-t border-light-primary-container px-5 py-4 flex flex-col gap-3">
       <a href="../trips_mobile_390px/code.html" class="font-body text-body-md text-light-on-primary py-1" data-design-text-token="body-md">Trips</a>
       <a href="../events_mobile_390px/code.html" class="font-body text-body-md text-light-on-primary py-1" data-design-text-token="body-md">Events</a>
-      <a href="../about_desktop_1440px/code.html#tracks" class="font-body text-body-md text-light-on-primary py-1" data-design-text-token="body-md">Industry Tracks</a>
+      <a href="#tracks" class="font-body text-body-md text-light-on-primary py-1" data-design-text-token="body-md">Industry Tracks</a>
       <a href="../about_mobile_390px/code.html" class="font-body text-body-md text-light-on-primary py-1" data-design-text-token="body-md">About</a>
       <a href="#host" class="font-body text-body-md text-light-on-primary py-1" data-design-text-token="body-md">For Alumni</a>
     </nav>
@@ -376,6 +379,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- Industry Tracks -->
+      <section id="tracks" class="relative z-10 px-5 py-12 border-b border-light-primary-container flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Industry Tracks</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">Focused support for your field</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-panel rounded p-4 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">account_balance</span>
+            <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Finance &amp; Strategy</h3>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Banking, PE, and consulting prep.</p>
+          </div>
+          <div class="glass-panel rounded p-4 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">terminal</span>
+            <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Tech &amp; Product</h3>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">SWE, PM, and design reviews.</p>
+          </div>
+          <div class="glass-panel rounded p-4 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">biotech</span>
+            <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Healthcare &amp; Bio</h3>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Life sciences and health ops.</p>
+          </div>
+          <div class="glass-panel rounded p-4 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">campaign</span>
+            <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Media &amp; Brand</h3>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Editorial, sports, and agency roles.</p>
+          </div>
+          <div class="glass-panel rounded p-4 flex flex-col gap-2 col-span-2">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">gavel</span>
+            <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Law &amp; Policy</h3>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">D.C. think tanks and clerkships.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- Stats Bar -->
       <section class="relative z-10 px-5 py-10 border-b border-gold grid grid-cols-2 gap-4 text-center">
         <div class="glass-panel glass-panel-gold rounded p-4">
@@ -465,4 +503,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script>
+    // Keep a #section jump aligned below the top bar while styles, fonts and media finish loading
+    (function () {
+      var stop = false;
+      function target() {
+        return location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      }
+      function align() {
+        var el = target();
+        if (el && !stop) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { stop = true; }, { passive: true, once: true });
+      });
+      window.addEventListener('hashchange', function () { stop = false; });
+      if (!target()) return;
+      var sizer = new ResizeObserver(function () { align(); });
+      sizer.observe(document.body);
+      window.addEventListener('load', function () {
+        align();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+        setTimeout(function () { align(); sizer.disconnect(); }, 3000);
+      });
+    })();
+  </script>
 </body></html>

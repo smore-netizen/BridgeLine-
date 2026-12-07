@@ -119,6 +119,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Section jumps land below the sticky top bar */
+    html { scroll-padding-top: 104px; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     /* Brand name: gold with a moving shimmer */
     .brand-shimmer { background: linear-gradient(100deg, #C59B27 0%, #D9B347 38%, #FFF3C9 50%, #D9B347 62%, #C59B27 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: brandShimmer 3.6s linear infinite; }
     @keyframes brandShimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
@@ -638,4 +641,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script>
+    // Keep a #section jump aligned below the top bar while styles, fonts and media finish loading
+    (function () {
+      var stop = false;
+      function target() {
+        return location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      }
+      function align() {
+        var el = target();
+        if (el && !stop) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { stop = true; }, { passive: true, once: true });
+      });
+      window.addEventListener('hashchange', function () { stop = false; });
+      if (!target()) return;
+      var sizer = new ResizeObserver(function () { align(); });
+      sizer.observe(document.body);
+      window.addEventListener('load', function () {
+        align();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+        setTimeout(function () { align(); sizer.disconnect(); }, 3000);
+      });
+    })();
+  </script>
 </body></html>
