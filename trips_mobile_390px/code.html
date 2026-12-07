@@ -74,11 +74,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Cormorant"', 'sans-serif'],
-        'headline': ['"Cormorant"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
+        'display': ['"Fraunces"', 'Georgia', 'serif'],
+        'headline': ['"Fraunces"', 'Georgia', 'serif'],
+        'title': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'body': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'label': ['"Manrope"', 'system-ui', 'sans-serif'],
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
@@ -116,9 +116,13 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Type: Fraunces headlines (soft, wonky optical serif) + Manrope body */
+    .font-headline, .font-display { font-variation-settings: "SOFT" 40, "WONK" 1; font-optical-sizing: auto; }
+    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; font-variation-settings: "SOFT" 100, "WONK" 1; }
+    h1.font-headline, h1.font-display { letter-spacing: -0.02em; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     .glass-stage { position: relative; overflow: hidden; background: #061121; }
     .glass-blob { position: absolute; border-radius: 9999px; filter: blur(72px); opacity: 0.45; pointer-events: none; }
@@ -160,41 +164,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="font-mono text-mono-sm text-gold uppercase block mb-2" data-design-text-token="mono-sm">US TRIP CITIES</span>
       <svg viewBox="0 0 360 160" class="w-full h-auto" role="img" aria-label="US map of Bridgeline trip cities">
         <path d="M 24 38 L 120 26 L 250 32 L 330 24 L 340 58 L 308 112 L 290 142 L 228 122 L 180 138 L 138 124 L 84 122 L 32 98 Z" fill="#0B1F3A" stroke="#1F314D" stroke-width="1.5"></path>
-        <path d="M 48 90 Q 115 62 172 112 Q 204 68 228 58 Q 274 44 316 56" fill="none" stroke="#C59B27" stroke-width="1.2" stroke-dasharray="3 4"></path>
-        <circle cx="48" cy="90" r="4.5" fill="#C59B27"></circle><circle cx="172" cy="112" r="4.5" fill="#C59B27"></circle>
+        <path d="M 48 90 Q 140 34 228 58 Q 274 44 316 56" fill="none" stroke="#C59B27" stroke-width="1.2" stroke-dasharray="3 4"></path>
+        <circle cx="48" cy="90" r="4.5" fill="#C59B27"></circle>
         <circle cx="228" cy="58" r="4.5" fill="#C59B27"></circle><circle cx="316" cy="56" r="4.5" fill="#C59B27"></circle>
-        <circle cx="302" cy="82" r="4.5" fill="#C59B27"></circle>
       </svg>
     </div>
 
     <!-- Filter Chips -->
     <div class="relative z-10 flex flex-wrap gap-2">
       <button type="button" data-city="All" class="m-chip px-3 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm">All</button>
-      <button type="button" data-city="New York" class="m-chip px-3 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm">New York</button>
       <button type="button" data-city="Los Angeles" class="m-chip px-3 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm">Los Angeles</button>
+
       <button type="button" data-city="Chicago" class="m-chip px-3 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm">Chicago</button>
-      <button type="button" data-city="Dallas" class="m-chip px-3 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm">Dallas</button>
+
+      <button type="button" data-city="New York" class="m-chip px-3 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm">New York</button>
     </div>
 
     <!-- Cards -->
     <div class="relative z-10 flex flex-col gap-4">
-      <article class="m-trip glass-panel rounded p-5 flex flex-col gap-3" data-city="New York">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">NYC · FALL</span>
-        </div>
-        <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Wall Street &amp; Markets Visit</h2>
-        <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Oct 18</p>
-        <a href="../pre_order_mobile_390px/code.html" class="w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
-          <span data-design-text-token="label-lg">Apply for Trip</span>
-        </a>
-      </article>
-
       <article class="m-trip glass-panel rounded p-5 flex flex-col gap-3" data-city="Los Angeles">
         <div class="flex items-center justify-between">
           <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">LAX · FALL</span>
         </div>
         <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">LA Product &amp; Media Immersion</h2>
         <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Nov 8</p>
+        <p class="font-body text-body-sm text-gold" data-design-text-token="body-sm">Details coming soon.</p>
         <a href="../pre_order_mobile_390px/code.html" class="w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
           <span data-design-text-token="label-lg">Apply for Trip</span>
         </a>
@@ -206,6 +200,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Chicago Strategy &amp; Advisory</h2>
         <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Jan 24</p>
+        <p class="font-body text-body-sm text-gold" data-design-text-token="body-sm">Details coming soon.</p>
+        <a href="../pre_order_mobile_390px/code.html" class="w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
+          <span data-design-text-token="label-lg">Apply for Trip</span>
+        </a>
+      </article>
+
+      <article class="m-trip glass-panel rounded p-5 flex flex-col gap-3" data-city="New York">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">NYC · FALL</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Wall Street &amp; Markets Visit</h2>
+        <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Oct 18</p>
+        <p class="font-body text-body-sm text-gold" data-design-text-token="body-sm">Details coming soon.</p>
         <a href="../pre_order_mobile_390px/code.html" class="w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
           <span data-design-text-token="label-lg">Apply for Trip</span>
         </a>

@@ -67,78 +67,78 @@ colors:
 
 ## Typography
 
-A classic editorial pairing: **Cormorant** (high-contrast Old Style serif) delivers authority and warmth for headlines and pull quotes, **Lato** provides crisp, highly scannable humanist sans-serif legibility for body copy and controls, and **Spline Sans Mono** handles tabular numbers, video runtimes, and route codes.
+A more dynamic pairing: **Fraunces** (soft, slightly "wonky" optical-size serif, with gold italics for accent words) gives headlines energy and warmth, **Manrope** provides crisp, modern, highly scannable sans-serif legibility for body copy and controls, and **Spline Sans Mono** handles tabular numbers, video runtimes, and route codes.
 
 ```yaml
 typography:
   display-lg:
-    fontFamily: "Cormorant"
+    fontFamily: "Fraunces"
     fontSize: 60px
     fontWeight: 600
     lineHeight: 66px
     letterSpacing: -0.75px
   display-lg-mobile:
-    fontFamily: "Cormorant"
+    fontFamily: "Fraunces"
     fontSize: 32px
     fontWeight: 600
     lineHeight: 38px
     letterSpacing: -0.25px
   headline-lg:
-    fontFamily: "Cormorant"
+    fontFamily: "Fraunces"
     fontSize: 40px
     fontWeight: 600
     lineHeight: 46px
     letterSpacing: -0.5px
   headline-lg-mobile:
-    fontFamily: "Cormorant"
+    fontFamily: "Fraunces"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 34px
     letterSpacing: -0.25px
   headline-md:
-    fontFamily: "Cormorant"
+    fontFamily: "Fraunces"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 34px
     letterSpacing: -0.2px
   title-lg:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 20px
     fontWeight: 700
     lineHeight: 28px
     letterSpacing: 0px
   title-md:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 16px
     fontWeight: 700
     lineHeight: 24px
     letterSpacing: 0.1px
   body-lg:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 18px
     fontWeight: 400
     lineHeight: 28px
     letterSpacing: 0px
   body-md:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: 0px
   body-sm:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: 0.1px
   label-lg:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 15px
     fontWeight: 700
     lineHeight: 20px
     letterSpacing: 0.25px
   label-sm:
-    fontFamily: "Lato"
+    fontFamily: "Manrope"
     fontSize: 12px
     fontWeight: 700
     lineHeight: 16px

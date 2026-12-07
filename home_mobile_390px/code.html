@@ -74,11 +74,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Cormorant"', 'sans-serif'],
-        'headline': ['"Cormorant"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
+        'display': ['"Fraunces"', 'Georgia', 'serif'],
+        'headline': ['"Fraunces"', 'Georgia', 'serif'],
+        'title': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'body': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'label': ['"Manrope"', 'system-ui', 'sans-serif'],
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
@@ -116,9 +116,13 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Type: Fraunces headlines (soft, wonky optical serif) + Manrope body */
+    .font-headline, .font-display { font-variation-settings: "SOFT" 40, "WONK" 1; font-optical-sizing: auto; }
+    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; font-variation-settings: "SOFT" 100, "WONK" 1; }
+    h1.font-headline, h1.font-display { letter-spacing: -0.02em; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     .hero-gradient { background: linear-gradient(155deg, #0B1F3A 0%, #061121 72%, #111317 100%); }
     .btn-gold { transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
@@ -157,6 +161,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .landing-title { font-size: clamp(44px, 13vw, 64px); line-height: 1.02; letter-spacing: -0.015em; font-weight: 600; text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55); }
     .page-bg-scrim { background: radial-gradient(ellipse at center, rgba(6, 17, 33, 0.55) 0%, rgba(6, 17, 33, 0.35) 70%, rgba(6, 17, 33, 0.5) 100%); }
+    .landing-rise { animation: rise 900ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); letter-spacing: 0.01em; } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .landing-rise { animation: none; } }
   </style>
 </head>
 <body class="bg-navy-deep text-light-on-primary font-body min-h-[100svh] flex flex-col">
@@ -203,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <main id="top" class="flex-1 relative z-10 flex items-center justify-center px-6">
     <section class="flex flex-col items-center text-center gap-8 py-12">
-      <h1 class="landing-title font-headline text-light-on-primary text-balance">Build your network now</h1>
+      <h1 class="landing-title landing-rise font-headline text-light-on-primary text-balance">Build your <em>network</em> now</h1>
       <a href="../pre_order_mobile_390px/code.html" class="btn-gold inline-flex items-center justify-center gap-2 px-8 py-4 rounded-sm bg-gold text-ink-black font-label text-title-md">
         <span>Pre-Order Now</span>
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>

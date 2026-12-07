@@ -74,11 +74,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Cormorant"', 'sans-serif'],
-        'headline': ['"Cormorant"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
+        'display': ['"Fraunces"', 'Georgia', 'serif'],
+        'headline': ['"Fraunces"', 'Georgia', 'serif'],
+        'title': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'body': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'label': ['"Manrope"', 'system-ui', 'sans-serif'],
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
@@ -116,9 +116,13 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
+    /* Type: Fraunces headlines (soft, wonky optical serif) + Manrope body */
+    .font-headline, .font-display { font-variation-settings: "SOFT" 40, "WONK" 1; font-optical-sizing: auto; }
+    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; font-variation-settings: "SOFT" 100, "WONK" 1; }
+    h1.font-headline, h1.font-display { letter-spacing: -0.02em; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     .btn-gold { transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
     .btn-gold:hover:not(:disabled) { transform: scale(1.05) translateY(-2px); background-color: #D4AC38; box-shadow: 0 10px 24px -4px rgba(197, 155, 39, 0.42); }
@@ -192,18 +196,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <svg viewBox="0 0 680 260" class="w-full h-auto" role="img" aria-label="US map of Bridgeline trip cities">
           <path d="M 48 62 L 220 44 L 460 54 L 620 42 L 642 98 L 580 185 L 545 232 L 430 198 L 340 228 L 260 202 L 155 198 L 62 162 Z" fill="#0B1F3A" stroke="#1F314D" stroke-width="2"></path>
           <g fill="none" stroke="#C59B27" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.6">
-            <path d="M 92 146 Q 210 100 325 184"></path>
-            <path d="M 325 184 Q 385 110 425 96"></path>
+            <path d="M 92 146 Q 250 60 425 96"></path>
             <path d="M 425 96 Q 515 70 595 92"></path>
-            <path d="M 595 92 Q 585 120 568 134"></path>
           </g>
           <g class="cursor-pointer" data-city-pin="Los Angeles">
             <circle cx="92" cy="146" r="7" fill="#C59B27"></circle>
             <text x="92" y="168" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Los Angeles</text>
-          </g>
-          <g class="cursor-pointer" data-city-pin="Dallas">
-            <circle cx="325" cy="184" r="7" fill="#C59B27"></circle>
-            <text x="325" y="206" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Dallas</text>
           </g>
           <g class="cursor-pointer" data-city-pin="Chicago">
             <circle cx="425" cy="96" r="7" fill="#C59B27"></circle>
@@ -212,10 +210,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <g class="cursor-pointer" data-city-pin="New York">
             <circle cx="595" cy="92" r="7" fill="#C59B27"></circle>
             <text x="595" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">New York</text>
-          </g>
-          <g class="cursor-pointer" data-city-pin="Washington DC">
-            <circle cx="568" cy="134" r="7" fill="#C59B27"></circle>
-            <text x="568" y="154" text-anchor="middle" fill="#FFFFFF" font-family="Spline Sans Mono, monospace" font-size="11">Washington DC</text>
           </g>
         </svg>
       </div>
@@ -228,11 +222,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">City</span>
           <div id="filter-city" class="flex flex-wrap gap-2">
             <button type="button" data-filter="city" data-val="All" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer">All Cities</button>
-            <button type="button" data-filter="city" data-val="New York" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">New York</button>
             <button type="button" data-filter="city" data-val="Los Angeles" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Los Angeles</button>
+
             <button type="button" data-filter="city" data-val="Chicago" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Chicago</button>
-            <button type="button" data-filter="city" data-val="Dallas" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Dallas</button>
-            <button type="button" data-filter="city" data-val="Washington DC" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Washington DC</button>
+
+            <button type="button" data-filter="city" data-val="New York" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">New York</button>
           </div>
         </div>
 
@@ -243,7 +237,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" data-filter="industry" data-val="Finance" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Finance</button>
             <button type="button" data-filter="industry" data-val="Tech" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Tech</button>
             <button type="button" data-filter="industry" data-val="Consulting" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Consulting</button>
-            <button type="button" data-filter="industry" data-val="Policy" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Law &amp; Policy</button>
           </div>
         </div>
 
@@ -253,29 +246,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" data-filter="season" data-val="All" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full bg-gold text-ink-black font-label text-label-sm cursor-pointer">All Seasons</button>
             <button type="button" data-filter="season" data-val="Fall" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Fall</button>
             <button type="button" data-filter="season" data-val="Winter" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Winter</button>
-            <button type="button" data-filter="season" data-val="Spring" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full bg-navy-deep border border-light-primary-container text-light-on-primary font-label text-label-sm cursor-pointer">Spring</button>
           </div>
         </div>
       </div>
 
       <!-- Trip Cards Grid -->
       <div id="trips-grid" class="grid grid-cols-3 gap-6 items-stretch">
-        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="New York" data-industry="Finance" data-season="Fall">
-          <header class="flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NEW YORK · FALL</span>
-            </div>
-            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Wall Street &amp; Markets Visit</h2>
-            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Oct 18, 2027</p>
-          </header>
-          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
-            Includes trading floor tour, 1-on-1 analyst coffee chats, and evening alumni reception.
-          </p>
-          <a href="../pre_order_desktop_1440px/code.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
-            <span data-design-text-token="label-lg">Apply for Trip</span>
-          </a>
-        </article>
-
         <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Los Angeles" data-industry="Tech" data-season="Fall">
           <header class="flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
@@ -285,8 +261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Nov 8, 2027</p>
           </header>
           <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
-            Includes product design critiques, engineering leadership Q&amp;A, and founder dinner.
-          </p>
+            Details coming soon.</p>
           <a href="../pre_order_desktop_1440px/code.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
             <span data-design-text-token="label-lg">Apply for Trip</span>
           </a>
@@ -301,40 +276,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Jan 24, 2028</p>
           </header>
           <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
-            Includes live case workshop, partner roundtable, and winter alumni mixer.
-          </p>
+            Details coming soon.</p>
           <a href="../pre_order_desktop_1440px/code.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
             <span data-design-text-token="label-lg">Apply for Trip</span>
           </a>
         </article>
 
-        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Dallas" data-industry="Finance" data-season="Winter">
+        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="New York" data-industry="Finance" data-season="Fall">
           <header class="flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">DALLAS · WINTER</span>
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NEW YORK · FALL</span>
             </div>
-            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Dallas Real Estate &amp; Capital</h2>
-            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Feb 14, 2028</p>
+            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Wall Street &amp; Markets Visit</h2>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Oct 18, 2027</p>
           </header>
           <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
-            Includes deal underwriting session, site tour, and Texas alumni dinner.
-          </p>
-          <a href="../pre_order_desktop_1440px/code.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
-            <span data-design-text-token="label-lg">Apply for Trip</span>
-          </a>
-        </article>
-
-        <article class="trip-card glass-panel rounded p-6 flex flex-col justify-between gap-5" data-city="Washington DC" data-industry="Policy" data-season="Spring">
-          <header class="flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">DCA · SPRING</span>
-            </div>
-            <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Capitol Hill &amp; Policy Forum</h2>
-            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Mar 20, 2028</p>
-          </header>
-          <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
-            Includes Hill staffer briefings, think tank seminar, and Georgetown alumni reception.
-          </p>
+            Details coming soon.</p>
           <a href="../pre_order_desktop_1440px/code.html" class="btn-gold w-full py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg text-center">
             <span data-design-text-token="label-lg">Apply for Trip</span>
           </a>
