@@ -135,7 +135,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .btn-navy-on-dark:focus-visible { transform: scale(1.05) translateY(-2px); outline: 2px solid #C59B27; outline-offset: 3px; }
 
     /* Glass Info Sections & Drifting Background */
-    .glass-stage { position: relative; overflow: hidden; background: #061121; }
+    .glass-stage { position: relative; }
     .glass-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.45; pointer-events: none; will-change: transform; }
     .glass-blob-1 { width: 560px; height: 560px; background: radial-gradient(circle, #1F314D 0%, transparent 70%); top: 4%; left: -8%; animation: driftOne 26s ease-in-out infinite alternate; }
     .glass-blob-2 { width: 640px; height: 640px; background: radial-gradient(circle, #0B1F3A 0%, transparent 70%); top: 38%; right: -10%; animation: driftTwo 32s ease-in-out infinite alternate; }
@@ -143,11 +143,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @keyframes driftOne { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(60px, 40px, 0) scale(1.08); } }
     @keyframes driftTwo { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(-50px, -45px, 0) scale(1.06); } }
     .glass-panel {
-      background: rgba(11, 31, 58, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+      background: rgba(28, 32, 40, 0.4);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px -14px rgba(0, 0, 0, 0.5);
       transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
     }
     .glass-panel:hover {
@@ -155,9 +155,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       border-color: rgba(197, 155, 39, 0.55);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 36px -8px rgba(0, 0, 0, 0.45);
     }
-    .glass-panel-gold { border-color: rgba(197, 155, 39, 0.48); }
+    .glass-panel-gold { border-color: rgba(238, 193, 75, 0.4); }
     /* Hero video + frosted glass panels (video shows through) */
-    .hero-video-scrim { background: linear-gradient(90deg, rgba(6, 17, 33, 0.55) 0%, rgba(6, 17, 33, 0.2) 55%, rgba(6, 17, 33, 0.35) 100%), linear-gradient(180deg, rgba(6, 17, 33, 0) 60%, rgba(6, 17, 33, 0.6) 100%); }
+    /* Full-page background video (below the 80px top bar) */
+    .page-bg { position: fixed; top: 80px; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #061121; }
+    .page-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-bg-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 17, 33, 0.5) 0%, rgba(6, 17, 33, 0.2) 55%, rgba(6, 17, 33, 0.35) 100%); }
     .hero-glass {
       background: rgba(28, 32, 40, 0.38);
       backdrop-filter: blur(14px) saturate(120%);
@@ -174,11 +177,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .animations-paused .glass-blob, .animations-paused svg * { animation-play-state: paused !important; }
     @media (prefers-reduced-motion: reduce) {
       .glass-blob { animation: none !important; }
-      .hero-video { display: none !important; }
     }
   </style>
 </head>
 <body class="bg-navy-deep text-light-on-primary font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Full-page background video: fixed behind everything below the top bar -->
+  <div class="page-bg" aria-hidden="true">
+    <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="auto" poster="../media/hero-bg-poster.jpg">
+      <source src="../media/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="page-bg-scrim"></div>
+  </div>
 
   <!-- Sticky Global Navigation -->
   <header class="sticky top-0 z-40 bg-navy border-b border-light-primary-container">
@@ -208,18 +218,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <main id="top" class="flex-1">
+  <main id="top" class="flex-1 relative z-10">
 
     <!-- Hero Section with Animated 24-Node US Network & Airplane -->
-    <section class="hero-gradient text-light-on-primary border-b border-gold relative overflow-hidden">
-      <!-- Background Video: gold airplane flying LA → Chicago → NYC -->
-      <video id="hero-video" class="hero-video absolute inset-0 w-full h-full object-cover pointer-events-none" autoplay muted loop playsinline preload="auto" poster="../media/hero-bg-poster.jpg" aria-hidden="true">
-        <source src="../media/hero-bg.mp4" type="video/mp4">
-      </video>
-      <div class="absolute inset-0 pointer-events-none hero-video-scrim" aria-hidden="true"></div>
+    <section class="text-light-on-primary border-b border-gold relative overflow-hidden min-h-[calc(100svh-80px)] flex items-center">
 
       <!-- Hero Foreground Content (Above Animation) -->
-      <div class="relative z-10 max-w-7xl mx-auto px-8 py-20 grid grid-cols-12 gap-12 items-center">
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-8 py-20 grid grid-cols-12 gap-12 items-center">
         <div class="col-span-7 flex flex-col gap-6 hero-glass p-8 rounded-md">
           <p class="font-label text-label-sm text-gold uppercase tracking-widest" data-design-text-token="label-sm">
             Build Your Network Now
@@ -280,21 +285,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Shared Glass Stage with Drifting Navy/Gold Background -->
     <div class="glass-stage">
-      <div class="glass-blob glass-blob-1" aria-hidden="true"></div>
-      <div class="glass-blob glass-blob-2" aria-hidden="true"></div>
-      <div class="glass-blob glass-blob-3" aria-hidden="true"></div>
-      <svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-25">
-        <g stroke="#C59B27" stroke-opacity="0.28" stroke-width="1" fill="none" stroke-dasharray="4 8">
-          <path d="M 80 220 Q 480 80 860 320 T 1360 280"></path>
-          <path d="M 140 860 Q 520 680 960 920 T 1340 840"></path>
-          <path d="M 100 1560 Q 620 1380 1040 1620 T 1380 1520"></path>
-        </g>
-        <g fill="#C59B27" opacity="0.45">
-          <circle cx="80" cy="220" r="3"></circle><circle cx="860" cy="320" r="3.5"></circle><circle cx="1360" cy="280" r="3"></circle>
-          <circle cx="140" cy="860" r="3"></circle><circle cx="960" cy="920" r="3.5"></circle><circle cx="1340" cy="840" r="3"></circle>
-          <circle cx="100" cy="1560" r="3"></circle><circle cx="1040" cy="1620" r="3.5"></circle><circle cx="1380" cy="1520" r="3"></circle>
-        </g>
-      </svg>
 
       <!-- Explainer Video Section -->
       <section class="relative z-10 py-20 border-b border-light-primary-container">
@@ -572,7 +562,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </main>
 
   <!-- Global Black Footer with Monochrome Logo Lockup -->
-  <footer class="bg-ink-black text-light-on-primary border-t border-gold">
+  <footer class="relative z-10 bg-ink-black text-light-on-primary border-t border-gold">
     <div class="max-w-7xl mx-auto px-8 py-14 grid grid-cols-12 gap-8">
       <div class="col-span-4 flex flex-col gap-3">
         <div class="flex items-center gap-3">
