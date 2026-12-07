@@ -74,11 +74,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Fraunces"', 'Georgia', 'serif'],
-        'headline': ['"Fraunces"', 'Georgia', 'serif'],
-        'title': ['"Manrope"', 'system-ui', 'sans-serif'],
-        'body': ['"Manrope"', 'system-ui', 'sans-serif'],
-        'label': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Inter"', 'system-ui', 'sans-serif'],
+        'body': ['"Inter"', 'system-ui', 'sans-serif'],
+        'label': ['"Inter"', 'system-ui', 'sans-serif'],
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
@@ -116,13 +116,12 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    /* Type: Fraunces headlines (soft, wonky optical serif) + Manrope body */
-    .font-headline, .font-display { font-variation-settings: "SOFT" 40, "WONK" 1; font-optical-sizing: auto; }
-    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; font-variation-settings: "SOFT" 100, "WONK" 1; }
-    h1.font-headline, h1.font-display { letter-spacing: -0.02em; }
+    /* Type: Newsreader headlines (tight, editorial) + Inter body */
+    .font-headline, .font-display { font-optical-sizing: auto; letter-spacing: -0.025em; }
+    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     .btn-gold { transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
     .btn-gold:hover:not(:disabled) { transform: scale(1.05) translateY(-2px); background-color: #D4AC38; box-shadow: 0 10px 24px -4px rgba(197, 155, 39, 0.42); }

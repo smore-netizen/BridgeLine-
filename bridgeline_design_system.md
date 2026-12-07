@@ -67,78 +67,78 @@ colors:
 
 ## Typography
 
-A more dynamic pairing: **Fraunces** (soft, slightly "wonky" optical-size serif, with gold italics for accent words) gives headlines energy and warmth, **Manrope** provides crisp, modern, highly scannable sans-serif legibility for body copy and controls, and **Spline Sans Mono** handles tabular numbers, video runtimes, and route codes.
+An editorial pairing: **Newsreader** (a tight, optical-size serif, set with negative tracking and gold italics for accent words) gives headlines weight and confidence, **Inter** provides clean, highly scannable sans-serif legibility for body copy and controls, and **Spline Sans Mono** handles tabular numbers, video runtimes, and route codes.
 
 ```yaml
 typography:
   display-lg:
-    fontFamily: "Fraunces"
+    fontFamily: "Newsreader"
     fontSize: 60px
     fontWeight: 600
     lineHeight: 66px
     letterSpacing: -0.75px
   display-lg-mobile:
-    fontFamily: "Fraunces"
+    fontFamily: "Newsreader"
     fontSize: 32px
     fontWeight: 600
     lineHeight: 38px
     letterSpacing: -0.25px
   headline-lg:
-    fontFamily: "Fraunces"
+    fontFamily: "Newsreader"
     fontSize: 40px
     fontWeight: 600
     lineHeight: 46px
     letterSpacing: -0.5px
   headline-lg-mobile:
-    fontFamily: "Fraunces"
+    fontFamily: "Newsreader"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 34px
     letterSpacing: -0.25px
   headline-md:
-    fontFamily: "Fraunces"
+    fontFamily: "Newsreader"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 34px
     letterSpacing: -0.2px
   title-lg:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 20px
     fontWeight: 700
     lineHeight: 28px
     letterSpacing: 0px
   title-md:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 16px
     fontWeight: 700
     lineHeight: 24px
     letterSpacing: 0.1px
   body-lg:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 18px
     fontWeight: 400
     lineHeight: 28px
     letterSpacing: 0px
   body-md:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: 0px
   body-sm:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: 0.1px
   label-lg:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 15px
     fontWeight: 700
     lineHeight: 20px
     letterSpacing: 0.25px
   label-sm:
-    fontFamily: "Manrope"
+    fontFamily: "Inter"
     fontSize: 12px
     fontWeight: 700
     lineHeight: 16px

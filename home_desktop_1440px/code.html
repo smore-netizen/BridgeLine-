@@ -74,11 +74,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Fraunces"', 'Georgia', 'serif'],
-        'headline': ['"Fraunces"', 'Georgia', 'serif'],
-        'title': ['"Manrope"', 'system-ui', 'sans-serif'],
-        'body': ['"Manrope"', 'system-ui', 'sans-serif'],
-        'label': ['"Manrope"', 'system-ui', 'sans-serif'],
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Inter"', 'system-ui', 'sans-serif'],
+        'body': ['"Inter"', 'system-ui', 'sans-serif'],
+        'label': ['"Inter"', 'system-ui', 'sans-serif'],
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
@@ -116,13 +116,12 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    /* Type: Fraunces headlines (soft, wonky optical serif) + Manrope body */
-    .font-headline, .font-display { font-variation-settings: "SOFT" 40, "WONK" 1; font-optical-sizing: auto; }
-    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; font-variation-settings: "SOFT" 100, "WONK" 1; }
-    h1.font-headline, h1.font-display { letter-spacing: -0.02em; }
+    /* Type: Newsreader headlines (tight, editorial) + Inter body */
+    .font-headline, .font-display { font-optical-sizing: auto; letter-spacing: -0.025em; }
+    .font-headline em, .font-display em { font-style: italic; color: #EEC14B; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     .hero-gradient { background: linear-gradient(135deg, #0B1F3A 0%, #061121 68%, #111317 100%); }
     .btn-gold { transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out; }
@@ -182,7 +181,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) {
       .glass-blob { animation: none !important; }
     }
-    /* Landing: one centered line over the video */
     .landing-title { font-size: clamp(56px, 8.5vw, 132px); line-height: 1; letter-spacing: -0.02em; font-weight: 600; text-shadow: 0 4px 32px rgba(0, 0, 0, 0.55); }
     .page-bg-scrim { background: radial-gradient(ellipse at center, rgba(6, 17, 33, 0.55) 0%, rgba(6, 17, 33, 0.3) 60%, rgba(6, 17, 33, 0.45) 100%); }
     .landing-rise { animation: rise 900ms cubic-bezier(0.2, 0, 0, 1) both; }
@@ -190,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) { .landing-rise { animation: none; } }
   </style>
 </head>
-<body class="bg-navy-deep text-light-on-primary font-body min-h-[100svh] flex flex-col">
+<body class="bg-navy-deep text-light-on-primary font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- Full-page background video: fixed behind everything below the top bar -->
   <div class="page-bg" aria-hidden="true">
@@ -217,9 +215,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <nav aria-label="Primary navigation" class="flex items-center gap-8">
         <a href="../trips_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">Trips</a>
         <a href="../events_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">Events</a>
-        <a href="../about_desktop_1440px/code.html#tracks" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">Industry Tracks</a>
+        <a href="#tracks" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">Industry Tracks</a>
         <a href="../about_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">About</a>
-        <a href="../about_desktop_1440px/code.html#host" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">For Alumni</a>
+        <a href="#host" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary transition-colors duration-button-hover" data-design-text-token="body-sm">For Alumni</a>
       </nav>
 
       <a href="../pre_order_desktop_1440px/code.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="btn-gold inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
@@ -228,18 +226,396 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <main id="top" class="flex-1 relative z-10 flex items-center justify-center px-8">
-    <section class="flex flex-col items-center text-center gap-10 py-16">
-      <h1 class="landing-title landing-rise font-headline text-light-on-primary text-balance">Build your <em>network</em> now</h1>
+  <main id="top" class="flex-1 relative z-10">
+
+    <!-- First screen: one line over the video -->
+    <section class="relative z-10 flex flex-col items-center justify-center text-center px-6 min-h-[calc(100svh-80px)] gap-10 border-b border-gold gap-10 py-16">
+      <h1 class="landing-title landing-rise font-headline text-light-on-primary text-balance">build your <em>network</em> now</h1>
       <a href="../pre_order_desktop_1440px/code.html" class="btn-gold inline-flex items-center justify-center gap-2 px-10 py-4 rounded-sm bg-gold text-ink-black font-label text-title-lg">
         <span>Pre-Order Now</span>
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
       </a>
     </section>
+
+
+    <!-- Hero Section with Animated 24-Node US Network & Airplane -->
+    <section id="about" class="text-light-on-primary border-b border-gold relative overflow-hidden">
+
+      <!-- Hero Foreground Content (Above Animation) -->
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-8 py-20 grid grid-cols-12 gap-12 items-center">
+        <div class="col-span-7 flex flex-col gap-6 hero-glass p-8 rounded-md">
+          <p class="font-label text-label-sm text-gold uppercase tracking-widest" data-design-text-token="label-sm">
+            Build Your Network Now
+          </p>
+          <h2 class="font-headline text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+            Three alumni city trips a year.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+            Bridgeline connects undergraduate students with accomplished alumni across the United States through curated office visits, year-round events, and dedicated industry tracks.
+          </p>
+        </div>
+
+        <!-- Route-Line & Bridge Signature Motif -->
+        <div class="col-span-5">
+          <div class="hero-glass rounded-md p-8 flex flex-col gap-6">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">2027 ROUTE CORRIDORS</span>
+              <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">US · COAST TO COAST</span>
+            </div>
+            <svg viewBox="0 0 400 180" class="w-full h-auto" role="img" aria-label="Bridgeline US route corridor connecting Los Angeles, Chicago, and New York City">
+              <line x1="28" y1="136" x2="372" y2="136" stroke="#1F314D" stroke-width="1.5"></line>
+              <path d="M40 136 C 110 42, 160 42, 200 136" stroke="#C59B27" stroke-width="2" fill="none" stroke-dasharray="4 4"></path>
+              <path d="M200 136 C 245 48, 305 48, 360 136" stroke="#C59B27" stroke-width="2" fill="none"></path>
+              <circle cx="40" cy="136" r="6" fill="#C59B27"></circle>
+              <circle cx="200" cy="136" r="6" fill="#C59B27"></circle>
+              <circle cx="360" cy="136" r="6" fill="#C59B27"></circle>
+              <text x="40" y="160" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11">LAX</text>
+              <text x="200" y="160" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11">CHI</text>
+              <text x="360" y="160" text-anchor="middle" fill="#D6E3FF" font-family="Spline Sans Mono, monospace" font-size="11">NYC</text>
+            </svg>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="hero-glass-inner rounded p-3">
+                <p class="font-headline text-headline-md text-gold tabular-nums" data-design-text-token="headline-md">3</p>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Trips per year</p>
+              </div>
+              <div class="hero-glass-inner rounded p-3">
+                <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">3</p>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host cities</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Glass Stage with Drifting Navy/Gold Background -->
+    <div class="glass-stage">
+
+      <!-- Explainer Video Section -->
+      <section class="relative z-10 py-20 border-b border-light-primary-container">
+        <div class="max-w-5xl mx-auto px-8 flex flex-col gap-6">
+          <div class="flex items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Product Walkthrough</span>
+              <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">See how Bridgeline works</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">RUN TIME · 0:23</span>
+          </div>
+
+          <!-- 16:9 Explainer Video -->
+          <div id="video-player-box" class="bg-ink-black rounded-md overflow-hidden border border-light-primary-container">
+            <video class="block w-full aspect-video bg-navy-deep" controls playsinline preload="metadata"
+                   poster="https://cdn.jsdelivr.net/gh/smore-netizen/BridgeLine-@0b9acbe38e7c2025a109b5571b9a0f8e2efa2fbe/media/explainer-poster.jpg" aria-label="Bridgeline explainer video">
+              <source src="../media/explainer.mp4" type="video/mp4">
+              <source src="https://cdn.jsdelivr.net/gh/smore-netizen/BridgeLine-@0b9acbe38e7c2025a109b5571b9a0f8e2efa2fbe/media/explainer.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="https://cdn.jsdelivr.net/gh/smore-netizen/BridgeLine-@0b9acbe38e7c2025a109b5571b9a0f8e2efa2fbe/media/explainer.mp4" class="text-gold underline">Download the MP4</a>.
+            </video>
+          </div>
+
+          <!-- Caption -->
+          <div class="glass-panel rounded p-5">
+            <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+              A quick introduction to Bridgeline: alumni-hosted city trips and year-round industry tracks that help you build your network.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Order Link Embed Section -->
+      <section id="preorder" class="relative z-10 py-20 border-b border-light-primary-container">
+        <div class="max-w-4xl mx-auto px-8 flex flex-col items-center text-center gap-8">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Founding Cohort</span>
+            <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Pre-Order Your Spot</h2>
+          </div>
+
+          <div class="w-full max-w-lg flex flex-col items-center gap-4">
+            <a id="external-preorder-link" href="https://tally.so/r/4ax6Oo" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-gold w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-sm bg-gold text-ink-black font-label text-label-lg">
+              <span data-design-text-token="label-lg">Reserve Your Founding Spot</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+
+            <!-- Spots Available -->
+            <p class="font-body text-body-md text-gold" data-design-text-token="body-md">Only 20 spots available</p>
+
+            <!-- Editable External Pre-Order URL Field -->
+            <label class="w-full text-left flex flex-col gap-1.5 pt-2">
+              <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">External Pre-Order Page URL</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-gold text-title-md" aria-hidden="true">link</span>
+                <input id="preorder-url-input" type="url" value="https://tally.so/r/4ax6Oo" class="w-full pl-10 pr-4 py-2.5 rounded-sm bg-navy-deep border border-light-primary-container text-light-on-primary font-mono text-mono-sm focus:border-gold focus:ring-2 focus:ring-gold focus:outline-none">
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="relative z-10 py-20 border-b border-light-primary-container">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+          <div class="flex flex-col gap-2 max-w-xl">
+            <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">How It Works</span>
+            <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">From campus to corner office</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-8">
+            <article class="glass-panel rounded p-8 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">edit_document</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">STEP 01</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Apply</h3>
+              <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+                Select your industry track, share your career goals, and rank up to three city trips each academic year.
+              </p>
+            </article>
+
+            <article class="glass-panel rounded p-8 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">flight_takeoff</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">STEP 02</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Travel</h3>
+              <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+                Join a curated student cohort in New York, Chicago, or Los Angeles for structured alumni office visits.
+              </p>
+            </article>
+
+            <article class="glass-panel rounded p-8 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">handshake</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">STEP 03</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Connect</h3>
+              <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+                Stay plugged in year-round with virtual office hours, resume reviews, and warm alumni referrals.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming Trips Preview -->
+      <section id="trips" class="relative z-10 py-20 border-b border-light-primary-container">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-10">
+          <div class="flex items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Upcoming Cohort Trips</span>
+              <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Next stops on the route</h2>
+            </div>
+            <a href="../trips_desktop_1440px/code.html" class="btn-navy-on-dark inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-gold text-light-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">View All Trips</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel rounded p-6 flex flex-col justify-between gap-5 h-full">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">LAX · PRODUCT &amp; AI</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Los Angeles Tech &amp; Media</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Nov 8</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+                Details coming soon.
+              </p>
+              <footer>
+                <a href="../trips_desktop_1440px/code.html" class="btn-gold w-full inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer">
+                  <span data-design-text-token="label-lg">Apply for Trip</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel rounded p-6 flex flex-col justify-between gap-5 h-full">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">CHI · CONSULTING</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Chicago Strategy &amp; Ops</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Jan 24</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+                Details coming soon.
+              </p>
+              <footer>
+                <a href="../trips_desktop_1440px/code.html" class="btn-gold w-full inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer">
+                  <span data-design-text-token="label-lg">Apply for Trip</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-panel rounded p-6 flex flex-col justify-between gap-5 h-full">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-gold uppercase" data-design-text-token="mono-sm">NYC · FINANCE</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">New York Wall Street Visit</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host firm announced soon · Oct 18</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-primary border-t border-light-primary-container pt-4" data-design-text-token="body-md">
+                Details coming soon.
+              </p>
+              <footer>
+                <a href="../trips_desktop_1440px/code.html" class="btn-gold w-full inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-gold text-ink-black font-label text-label-lg cursor-pointer">
+                  <span data-design-text-token="label-lg">Apply for Trip</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Industry Tracks -->
+      <section id="tracks" class="relative z-10 py-20 border-b border-light-primary-container">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-xl">
+            <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Industry Tracks</span>
+            <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Focused support for your field</h2>
+          </div>
+
+          <div class="grid grid-cols-5 gap-4 items-stretch">
+            <a href="#tracks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-panel rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">account_balance</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Finance &amp; Strategy</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container text-balance" data-design-text-token="body-sm">Banking, PE, and consulting prep.</p>
+              </div>
+            </a>
+
+            <a href="#tracks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-panel rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">terminal</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Tech &amp; Product</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container text-balance" data-design-text-token="body-sm">SWE, PM, and design reviews.</p>
+              </div>
+            </a>
+
+            <a href="#tracks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-panel rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">biotech</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Healthcare &amp; Bio</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container text-balance" data-design-text-token="body-sm">Life sciences and health ops.</p>
+              </div>
+            </a>
+
+            <a href="#tracks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-panel rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">campaign</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Media &amp; Brand</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container text-balance" data-design-text-token="body-sm">Editorial, sports, and agency roles.</p>
+              </div>
+            </a>
+
+            <a href="#tracks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-panel rounded p-5 flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">gavel</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Law &amp; Policy</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container text-balance" data-design-text-token="body-sm">D.C. think tanks and clerkships.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Bar -->
+      <section class="relative z-10 py-14 border-b border-gold">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-4 gap-6 text-center">
+          <div class="glass-panel glass-panel-gold rounded p-6 flex flex-col gap-1">
+            <span class="font-headline text-display-lg text-gold tabular-nums" data-design-text-token="display-lg">3</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Curated city trips per year</span>
+          </div>
+          <div class="glass-panel rounded p-6 flex flex-col gap-1">
+            <span class="font-headline text-display-lg text-light-on-primary tabular-nums" data-design-text-token="display-lg">5</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Industry tracks</span>
+          </div>
+          <div class="glass-panel rounded p-6 flex flex-col gap-1">
+            <span class="font-headline text-display-lg text-light-on-primary tabular-nums" data-design-text-token="display-lg">3</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host cities</span>
+          </div>
+          <div class="glass-panel glass-panel-gold rounded p-6 flex flex-col gap-1">
+            <span class="font-headline text-display-lg text-gold tabular-nums" data-design-text-token="display-lg">20</span>
+            <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Founding spots</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Call to Action -->
+      <section id="host" class="relative z-10 py-20">
+        <div class="max-w-3xl mx-auto px-8">
+          <div class="glass-panel glass-panel-gold rounded-md p-10 text-center flex flex-col items-center gap-6">
+            <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Join the Founding Cohort</span>
+            <h2 class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Ready to step inside the room?</h2>
+            <p class="font-body text-body-lg text-light-on-primary-container max-w-prose" data-design-text-token="body-lg">
+              Students: reserve a founding spot for the 2027–2028 trips. Alumni: open your office to a small group of prepared students for an afternoon.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <a href="../pre_order_desktop_1440px/code.html" class="btn-gold inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-gold text-ink-black font-label text-label-lg">
+                <span data-design-text-token="label-lg">Pre-Order Now</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZdVF35lyu-jEFAciDlO2bbQmY2ET7C_yKbUqkbDeHUtsH6g/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-navy-on-dark inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm border border-light-on-primary-container bg-navy-deep text-light-on-primary font-label text-label-lg">
+                <span data-design-text-token="label-lg">Host a Visit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
+
+  <!-- Global Black Footer with Monochrome Logo Lockup -->
+  <footer class="relative z-10 bg-ink-black text-light-on-primary border-t border-gold">
+    <div class="max-w-7xl mx-auto px-8 py-14 grid grid-cols-12 gap-8">
+      <div class="col-span-4 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <svg width="40" height="28" viewBox="0 0 40 28" fill="none" aria-hidden="true">
+            <line x1="6" y1="22" x2="34" y2="22" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round" opacity="0.75"></line>
+            <path d="M6 22 C 13 5, 27 5, 34 22" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+            <circle cx="6" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="34" cy="22" r="3.2" fill="#111317" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-primary leading-none" data-design-text-token="headline-md">Bridgeline</span>
+            <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-widest" data-design-text-token="label-sm">Build Your Network Now</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-light-on-primary-container max-w-xs pt-1" data-design-text-token="body-sm">
+          Connecting undergraduate students with alumni mentors across the United States.
+        </p>
+        <a href="mailto:hello@bridgeline.org" class="font-mono text-mono-sm text-gold hover:underline pt-1" data-design-text-token="mono-sm">hello@bridgeline.org (Placeholder)</a>
+      </div>
+
+      <div class="col-span-4 flex flex-col gap-2">
+        <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Program</span>
+        <a href="../trips_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Trips</a>
+        <a href="../events_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Events</a>
+        <a href="#tracks" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Industry Tracks</a>
+        <a href="../pre_order_desktop_1440px/code.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Pre-Order</a>
+      </div>
+
+      <div class="col-span-4 flex flex-col gap-2">
+        <span class="font-label text-label-sm text-gold uppercase" data-design-text-token="label-sm">Connect</span>
+        <a href="#linkedin" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">LinkedIn</a>
+        <a href="#instagram" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Instagram</a>
+        <a href="#privacy" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary pt-2" data-design-text-token="body-sm">Privacy Policy</a>
+        <a href="#terms" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary" data-design-text-token="body-sm">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
+      var urlInput = document.getElementById('preorder-url-input');
+      var extLink = document.getElementById('external-preorder-link');
+
+      urlInput.addEventListener('input', function () {
+        if (urlInput.value.trim()) { extLink.href = urlInput.value.trim(); }
+      });
+
       // Background video: respect reduced motion, pause while tab hidden
       var heroVideo = document.getElementById('hero-video');
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
