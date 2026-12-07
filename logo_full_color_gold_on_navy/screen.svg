@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" fill="none" role="img" aria-label="Bridgeline — Build Your Network Now">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" fill="none" role="img" aria-label="bridgeline — Build Your Network Now">
   <rect width="320" height="88" rx="8" fill="#0B1F3A"/>
   <!-- Bridge Symbol -->
   <g transform="translate(22, 22)">
@@ -9,6 +9,6 @@
     <circle cx="30" cy="12" r="2.5" fill="#C59B27"/>
   </g>
   <!-- Wordmark + Tagline -->
-  <text x="94" y="45" fill="#FFFFFF" font-family="Cormorant, Georgia, serif" font-size="32" font-weight="600" letter-spacing="-0.5">Bridgeline</text>
+  <text x="94" y="45" fill="#FFFFFF" font-family="Cormorant, Georgia, serif" font-size="32" font-weight="600" letter-spacing="-0.5">bridgeline</text>
   <text x="95" y="65" fill="#C59B27" font-family="Lato, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2">BUILD YOUR NETWORK NOW</text>
 </svg>
